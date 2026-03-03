@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supernal Client OS — System Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%); }
+    .card-hover { transition: all 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+    .nav-item { transition: all 0.15s ease; }
+    .nav-item:hover { background: rgba(255,255,255,0.1); }
+    .nav-item.active { background: rgba(255,255,255,0.15); border-left: 3px solid #818cf8; }
+    .tab-active { border-bottom: 2px solid #6366f1; color: #6366f1; }
+    .progress-bar { transition: width 0.5s ease; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .slide { display: none; }
+    .slide.active { display: block; }
+    .mock-screen { background: #f8fafc; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .kanban-card { transition: all 0.2s ease; cursor: pointer; }
+    .kanban-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .confidence-high { background: #dcfce7; color: #166534; }
+    .confidence-med { background: #fef9c3; color: #854d0e; }
+    .confidence-low { background: #fee2e2; color: #991b1b; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  
+  <!-- Navigation Header -->
+  <div class="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
+          <span class="text-white font-bold text-sm">S</span>
+        </div>
+        <span class="font-semibold text-gray-900">Supernal Client OS</span>
+        <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full ml-2">System Preview</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Previous
+        </button>
+        <span id="slideCounter" class="text-sm text-gray-500 px-3">1 / 14</span>
+        <button onclick="nextSlide()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition flex items-center gap-2">
+          Next
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-20 pb-12">
+    
+    <!-- SLIDE 1: Title -->
+    <div class="slide active" data-slide="1">
+      <div class="min-h-[80vh] flex items-center justify-center gradient-bg">
+        <div class="text-center text-white max-w-4xl mx-auto px-6 fade-in">
+          <div class="w-20 h-20 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center mx-auto mb-8">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <h1 class="text-5xl font-bold mb-6">Supernal Client OS</h1>
+          <p class="text-xl text-indigo-200 mb-8 max-w-2xl mx-auto">The operating system for client scoping, delivery, and technical accountability — replacing scattered docs with one intelligent platform.</p>
+          <div class="flex items-center justify-center gap-6 text-sm text-indigo-200">
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-green-400"></div>
+              Scoping Engine
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+              Delivery Engine
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+              Intelligence Layer
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: The Problem -->
+    <div class="slide" data-slide="2">
+      <div class="max-w-6xl mx-auto px-6 py-12 fade-in">
+        <div class="text-center mb-12">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">The Challenge</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Context Lives Everywhere — Except Where You Need It</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="bg-red-50 border border-red-100 rounded-xl p-6">
+            <h3 class="font-semibold text-red-900 mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              Current Pain Points
+            </h3>
+            <ul class="space-y-3 text-red-800">
+              <li class="flex items-start gap-2">
+                <span class="text-red-400 mt-1">•</span>
+                <span>Scopes live in Google Docs, sheets, and people's heads</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-400 mt-1">•</span>
+                <span>Hours estimation at 50-60% confidence — same scope priced wildly differently</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-400 mt-1">•</span>
+                <span>Feasibility misalignment discovered post-contract signing</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-400 mt-1">•</span>
+                <span>No technical accountability — Mason efficiency invisible</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-red-400 mt-1">•</span>
+                <span>Sales chases scoping team for updates; delivery chases everyone</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="bg-green-50 border border-green-100 rounded-xl p-6">
+            <h3 class="font-semibold text-green-900 mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              What the System Solves
+            </h3>
+            <ul class="space-y-3 text-green-800">
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-1">✓</span>
+                <span>Single source of truth for every deal's lifecycle</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-1">✓</span>
+                <span>Structured scope builder with hours tracking + confidence scoring</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-1">✓</span>
+                <span>Feasibility packs surface risks before contracts</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-1">✓</span>
+                <span>Weekly project reports assembled from transcripts + hours</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-1">✓</span>
+                <span>Self-service visibility — everyone sees what they need</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-xl p-8 text-center">
+          <p class="text-gray-400 text-sm uppercase tracking-wider mb-2">The Goal</p>
+          <p class="text-white text-xl font-medium">"I can see everything important in 30 seconds, and I know exactly what needs my attention."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: System Overview -->
+    <div class="slide" data-slide="3">
+      <div class="max-w-6xl mx-auto px-6 py-12 fade-in">
+        <div class="text-center mb-12">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Architecture</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Two Engines, One Spine</h2>
+          <p class="text-gray-600 mt-2">Every client, deal, and scope version connected in one system</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <!-- Scoping Engine -->
+            <div class="border-2 border-indigo-200 rounded-xl p-6 bg-indigo-50/50">
+              <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Scoping Engine</h3>
+              <p class="text-sm text-gray-600 mb-4">Pre-sale to contract</p>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Proposal drafts</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Feasibility packs</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Technical SOW builder</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Hours estimation</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Confidence scoring</li>
+              </ul>
+            </div>
+
+            <!-- Data Spine -->
+            <div class="border-2 border-gray-300 rounded-xl p-6 bg-gray-50 flex flex-col items-center justify-center text-center">
+              <div class="w-12 h-12 rounded-xl bg-gray-200 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Data Spine</h3>
+              <p class="text-sm text-gray-600 mb-4">Single source of truth</p>
+              <div class="text-xs text-gray-500 space-y-1">
+                <div class="bg-white rounded px-2 py-1">Client → Deal</div>
+                <div class="text-gray-400">↓</div>
+                <div class="bg-white rounded px-2 py-1">Scope Versions</div>
+                <div class="text-gray-400">↓</div>
+                <div class="bg-white rounded px-2 py-1">Modules + Hours</div>
+                <div class="text-gray-400">↓</div>
+                <div class="bg-white rounded px-2 py-1">Execution Reality</div>
+              </div>
+            </div>
+
+            <!-- Delivery Engine -->
+            <div class="border-2 border-emerald-200 rounded-xl p-6 bg-emerald-50/50">
+              <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Delivery Engine</h3>
+              <p class="text-sm text-gray-600 mb-4">Contract to completion</p>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Project reports</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Hours vs scope tracking</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Transcript timeline</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scope creep detection</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Mason accountability</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Integration Layer -->
+          <div class="border-t pt-6">
+            <p class="text-xs text-gray-500 uppercase tracking-wider mb-4 text-center">Integrations</p>
+            <div class="flex items-center justify-center gap-6 flex-wrap">
+              <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2">
+                <div class="w-6 h-6 rounded bg-purple-500 flex items-center justify-center text-white text-xs font-bold">F</div>
+                <span class="text-sm text-gray-700">Fathom</span>
+              </div>
+              <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2">
+                <div class="w-6 h-6 rounded bg-orange-500 flex items-center justify-center text-white text-xs font-bold">S</div>
+                <span class="text-sm text-gray-700">SuperOps</span>
+              </div>
+              <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2">
+                <div class="w-6 h-6 rounded bg-blue-500 flex items-center justify-center text-white text-xs font-bold">L</div>
+                <span class="text-sm text-gray-700">Linear</span>
+              </div>
+              <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2">
+                <div class="w-6 h-6 rounded bg-pink-500 flex items-center justify-center text-white text-xs font-bold">S</div>
+                <span class="text-sm text-gray-700">Slack</span>
+              </div>
+              <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2">
+                <div class="w-6 h-6 rounded bg-amber-500 flex items-center justify-center text-white text-xs font-bold">C</div>
+                <span class="text-sm text-gray-700">Claude</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Main Dashboard -->
+    <div class="slide" data-slide="4">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: Home Dashboard</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Your Command Center</h2>
+          <p class="text-gray-600 mt-2">See everything important in 30 seconds</p>
+        </div>
+
+        <!-- Mock Screen -->
+        <div class="mock-screen overflow-hidden">
+          <!-- App Header -->
+          <div class="bg-white border-b px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg gradient-bg"></div>
+                <span class="font-semibold text-gray-900">Supernal</span>
+              </div>
+              <div class="relative">
+                <input type="text" placeholder="Search clients, deals... (⌘K)" class="bg-gray-100 rounded-lg px-4 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <button class="relative p-2 hover:bg-gray-100 rounded-lg">
+                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <div class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+              </button>
+              <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-medium text-sm">TR</div>
+            </div>
+          </div>
+
+          <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-56 bg-gray-900 text-white min-h-[500px] p-4">
+              <nav class="space-y-1">
+                <a href="#" class="nav-item active flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                  Dashboard
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+                  Pipeline
+                  <span class="ml-auto bg-indigo-500 text-xs px-2 py-0.5 rounded-full">27</span>
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                  Clients
+                </a>
+                <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+                  Inbox
+                  <span class="ml-auto bg-red-500 text-xs px-2 py-0.5 rounded-full">5</span>
+                </a>
+                <div class="pt-4 mt-4 border-t border-gray-700">
+                  <p class="text-xs text-gray-500 uppercase tracking-wider px-3 mb-2">Views</p>
+                  <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                    Scoping
+                  </a>
+                  <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Delivery
+                  </a>
+                </div>
+              </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 p-6 bg-gray-50">
+              <!-- Stats Row -->
+              <div class="grid grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                  <p class="text-sm text-gray-500">Active Pipeline</p>
+                  <p class="text-2xl font-bold text-gray-900">$1.2M</p>
+                  <p class="text-xs text-green-600 mt-1">↑ 12% this month</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                  <p class="text-sm text-gray-500">Deals in Scoping</p>
+                  <p class="text-2xl font-bold text-gray-900">8</p>
+                  <p class="text-xs text-gray-500 mt-1">3 need attention</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                  <p class="text-sm text-gray-500">In Delivery</p>
+                  <p class="text-2xl font-bold text-gray-900">12</p>
+                  <p class="text-xs text-amber-600 mt-1">2 at risk</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm">
+                  <p class="text-sm text-gray-500">Avg Confidence</p>
+                  <p class="text-2xl font-bold text-gray-900">72%</p>
+                  <p class="text-xs text-gray-500 mt-1">Across active scopes</p>
+                </div>
+              </div>
+
+              <!-- Two Column Layout -->
+              <div class="grid grid-cols-2 gap-6">
+                <!-- Needs Attention -->
+                <div class="bg-white rounded-xl shadow-sm">
+                  <div class="p-4 border-b flex items-center justify-between">
+                    <h3 class="font-semibold text-gray-900">Needs Your Attention</h3>
+                    <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">5 items</span>
+                  </div>
+                  <div class="divide-y">
+                    <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <p class="font-medium text-gray-900">VHC — Vera</p>
+                          <p class="text-sm text-gray-500">Technical SOW ready for review</p>
+                        </div>
+                        <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">Pending</span>
+                      </div>
+                    </div>
+                    <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <p class="font-medium text-gray-900">Blue Mountain Loan</p>
+                          <p class="text-sm text-gray-500">Feasibility pack needs engineering input</p>
+                        </div>
+                        <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">Blocked</span>
+                      </div>
+                    </div>
+                    <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <p class="font-medium text-gray-900">Adam Hodson — Avery</p>
+                          <p class="text-sm text-gray-500">Scope creep detected: +3 new asks</p>
+                        </div>
+                        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full">Review</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm">
+                  <div class="p-4 border-b">
+                    <h3 class="font-semibold text-gray-900">Recent Activity</h3>
+                  </div>
+                  <div class="p-4 space-y-4">
+                    <div class="flex items-start gap-3">
+                      <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                      </div>
+                      <div>
+                        <p class="text-sm text-gray-900"><span class="font-medium">Sunflower</span> moved to Delivery</p>
+                        <p class="text-xs text-gray-500">2 hours ago</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                      </div>
+                      <div>
+                        <p class="text-sm text-gray-900">New transcript uploaded for <span class="font-medium">Heritage</span></p>
+                        <p class="text-xs text-gray-500">5 hours ago</p>
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                      <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                      </div>
+                      <div>
+                        <p class="text-sm text-gray-900"><span class="font-medium">Plain PHD</span> stuck in Feasibility for 8 days</p>
+                        <p class="text-xs text-gray-500">System alert</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-center gap-8 text-sm text-gray-500">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded bg-indigo-500"></div>
+            Quick stats at a glance
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded bg-emerald-500"></div>
+            Action items surfaced automatically
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded bg-amber-500"></div>
+            System alerts for stale items
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Pipeline View -->
+    <div class="slide" data-slide="5">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: Pipeline</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Kanban Pipeline View</h2>
+          <p class="text-gray-600 mt-2">Every deal, every stage, at a glance — click any card to drill in</p>
+        </div>
+
+        <div class="mock-screen overflow-hidden">
+          <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <h2 class="font-semibold text-gray-900">Pipeline</h2>
+              <div class="flex items-center gap-2 text-sm">
+                <button class="px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-lg font-medium">All</button>
+                <button class="px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-lg">Scoping</button>
+                <button class="px-3 py-1.5 text-gray-600 hover:bg-gray-100 rounded-lg">Delivery</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="text-sm border rounded-lg px-3 py-1.5 text-gray-600">
+                <option>All Sizes</option>
+                <option>S ($48K)</option>
+                <option>M ($100K)</option>
+                <option>L ($200K+)</option>
+              </select>
+              <button class="px-4 py-1.5 bg-indigo-600 text-white rounded-lg text-sm font-medium">+ New Deal</button>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gray-100 overflow-x-auto">
+            <div class="flex gap-4 min-w-max">
+              <!-- Proposal Column -->
+              <div class="w-72 flex-shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-blue-400"></span>
+                    <span class="font-medium text-gray-700 text-sm">Proposal</span>
+                  </div>
+                  <span class="text-xs text-gray-500">3 deals • $196K</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">Synergy One</p>
+                      <span class="confidence-high text-xs px-2 py-0.5 rounded">82%</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-3">Voice intake agent</p>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">$48K • S</span>
+                      <span class="text-gray-400">3 days</span>
+                    </div>
+                  </div>
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">Canon</p>
+                      <span class="confidence-med text-xs px-2 py-0.5 rounded">68%</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-3">Randall — Deal Sourcing</p>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">$100K • M</span>
+                      <span class="text-amber-600">7 days</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Feasibility Column -->
+              <div class="w-72 flex-shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="font-medium text-gray-700 text-sm">Feasibility</span>
+                  </div>
+                  <span class="text-xs text-gray-500">2 deals • $148K</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border-2 border-red-200">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">Blue Mountain</p>
+                      <span class="confidence-low text-xs px-2 py-0.5 rounded">52%</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">Voice loan intake</p>
+                    <div class="bg-red-50 text-red-700 text-xs px-2 py-1 rounded mb-2">⚠️ Blocked: needs eng review</div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">$100K • M</span>
+                      <span class="text-red-600">12 days</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Technical SOW Column -->
+              <div class="w-72 flex-shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-purple-400"></span>
+                    <span class="font-medium text-gray-700 text-sm">Technical SOW</span>
+                  </div>
+                  <span class="text-xs text-gray-500">2 deals • $148K</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-indigo-200">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">VHC</p>
+                      <span class="confidence-high text-xs px-2 py-0.5 rounded">88%</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">Vera — Enrollment Advocate</p>
+                    <div class="bg-indigo-50 text-indigo-700 text-xs px-2 py-1 rounded mb-2">Ready for review</div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">$100K • M</span>
+                      <span class="text-gray-400">2 days</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contracted Column -->
+              <div class="w-72 flex-shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                    <span class="font-medium text-gray-700 text-sm">Contracted</span>
+                  </div>
+                  <span class="text-xs text-gray-500">1 deal • $48K</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">Sunflower</p>
+                      <span class="confidence-high text-xs px-2 py-0.5 rounded">91%</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-3">Oliver — Order Management</p>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">$48K • S</span>
+                      <span class="text-green-600">Starting Mon</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- In Delivery Column -->
+              <div class="w-72 flex-shrink-0">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="font-medium text-gray-700 text-sm">In Delivery</span>
+                  </div>
+                  <span class="text-xs text-gray-500">4 deals • $556K</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-gray-100">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">W23</p>
+                      <span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded">Build</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">Coco, Dean</p>
+                    <div class="w-full bg-gray-200 rounded-full h-1.5 mb-2">
+                      <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 65%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">65% complete</span>
+                      <span class="text-gray-400">Week 8</span>
+                    </div>
+                  </div>
+                  <div class="kanban-card bg-white rounded-lg p-4 shadow-sm border border-amber-200">
+                    <div class="flex items-start justify-between mb-2">
+                      <p class="font-medium text-gray-900">Adam Hodson</p>
+                      <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded">At Risk</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">Avery — Tax Operations</p>
+                    <div class="bg-amber-50 text-amber-700 text-xs px-2 py-1 rounded mb-2">+3 scope creep items</div>
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-gray-500">48% complete</span>
+                      <span class="text-amber-600">Over hours</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-3 gap-4 text-center text-sm">
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-gray-500 mb-1">Confidence Badges</p>
+            <p class="text-gray-700">See scope quality at a glance — green/yellow/red</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-gray-500 mb-1">Days in Stage</p>
+            <p class="text-gray-700">Auto-alerts when deals sit too long</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-gray-500 mb-1">Click to Expand</p>
+            <p class="text-gray-700">Side panel shows full deal details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Client Detail Page -->
+    <div class="slide" data-slide="6">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: Client Detail</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Everything About a Client in One Place</h2>
+          <p class="text-gray-600 mt-2">Tabs organize scoping, delivery, and history — no more hunting through docs</p>
+        </div>
+
+        <div class="mock-screen overflow-hidden">
+          <!-- Breadcrumb -->
+          <div class="bg-white border-b px-6 py-3">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+              <span>Clients</span>
+              <span>/</span>
+              <span class="text-gray-900">Veterans Home Care</span>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div class="bg-white border-b px-6 py-5">
+            <div class="flex items-start justify-between">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xl">VHC</div>
+                <div>
+                  <h1 class="text-xl font-bold text-gray-900">Veterans Home Care</h1>
+                  <p class="text-gray-500">Vera — Enrollment Advocate</p>
+                  <div class="flex items-center gap-4 mt-2">
+                    <span class="inline-flex items-center gap-1 text-sm text-gray-600">
+                      <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                      Technical SOW
+                    </span>
+                    <span class="text-sm text-gray-600">$100K • M</span>
+                    <span class="confidence-high text-xs px-2 py-1 rounded">88% Confidence</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Export</button>
+                <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">Move to Contracted</button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex items-center gap-6 mt-6 border-b -mb-px">
+              <button class="tab-active pb-3 text-sm font-medium">Overview</button>
+              <button class="pb-3 text-sm text-gray-500 hover:text-gray-700">Scoping</button>
+              <button class="pb-3 text-sm text-gray-500 hover:text-gray-700">Transcripts</button>
+              <button class="pb-3 text-sm text-gray-500 hover:text-gray-700">Delivery</button>
+              <button class="pb-3 text-sm text-gray-500 hover:text-gray-700">Activity</button>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 bg-gray-50">
+            <div class="grid grid-cols-3 gap-6">
+              <!-- Left Column -->
+              <div class="col-span-2 space-y-6">
+                <!-- Current Scope Summary -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-gray-900">Current Scope: v3</h3>
+                    <span class="text-xs text-gray-500">Updated 2 days ago</span>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between py-2 border-b">
+                      <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-medium">3.1</span>
+                        <span class="text-gray-900">Lead Intake & Immediate Engagement</span>
+                      </div>
+                      <span class="text-sm text-gray-500">55 hrs</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b">
+                      <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-medium">3.2</span>
+                        <span class="text-gray-900">Eligibility Qualification & ITF Coordination</span>
+                      </div>
+                      <span class="text-sm text-gray-500">55 hrs</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b">
+                      <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-medium">3.3</span>
+                        <span class="text-gray-900">Document Chase & FDC Readiness</span>
+                      </div>
+                      <span class="text-sm text-gray-500">85 hrs</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b">
+                      <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-medium">3.4</span>
+                        <span class="text-gray-900">VHC Dashboard & Daily Visibility</span>
+                      </div>
+                      <span class="text-sm text-gray-500">75 hrs</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2">
+                      <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 text-sm font-medium">5</span>
+                        <span class="text-gray-900">Discovery, Testing & Deployment</span>
+                      </div>
+                      <span class="text-sm text-gray-500">130 hrs</span>
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-4 border-t flex items-center justify-between">
+                    <span class="font-semibold text-gray-900">Total Scoped Hours</span>
+                    <span class="font-bold text-xl text-indigo-600">400 hrs</span>
+                  </div>
+                </div>
+
+                <!-- Scoping Checklist -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                  <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-gray-900">Scoping Checklist</h3>
+                    <span class="text-sm text-emerald-600 font-medium">17/20 Complete</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 85%"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="flex items-center gap-2 text-emerald-700"><span class="text-emerald-500">✓</span> Business problem identified</div>
+                    <div class="flex items-center gap-2 text-emerald-700"><span class="text-emerald-500">✓</span> Persona role mapped</div>
+                    <div class="flex items-center gap-2 text-emerald-700"><span class="text-emerald-500">✓</span> Success metrics defined</div>
+                    <div class="flex items-center gap-2 text-emerald-700"><span class="text-emerald-500">✓</span> Integrations confirmed</div>
+                    <div class="flex items-center gap-2 text-amber-700"><span class="text-amber-500">○</span> Compliance requirements</div>
+                    <div class="flex items-center gap-2 text-amber-700"><span class="text-amber-500">○</span> Escalation contacts</div>
+                    <div class="flex items-center gap-2 text-red-700"><span class="text-red-500">○</span> API access confirmed</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="space-y-6">
+                <!-- Quick Info -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                  <h3 class="font-semibold text-gray-900 mb-4">Quick Info</h3>
+                  <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500">Domain</span>
+                      <span class="text-gray-900">Healthcare / VA Benefits</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500">Type</span>
+                      <span class="text-gray-900">Custom Build</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500">AE</span>
+                      <span class="text-gray-900">Johnny</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500">PM</span>
+                      <span class="text-gray-900">—</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-gray-500">Mason</span>
+                      <span class="text-gray-900">—</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Platforms -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                  <h3 class="font-semibold text-gray-900 mb-4">Platforms</h3>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Retell AI</span>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Maximizer CRM</span>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs">n8n</span>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Supabase</span>
+                    <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs">Twilio</span>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Slack</span>
+                  </div>
+                </div>
+
+                <!-- Scope Versions -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                  <h3 class="font-semibold text-gray-900 mb-4">Scope History</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-medium">v3</span>
+                        <span class="text-gray-900">Current</span>
+                      </div>
+                      <span class="text-gray-500">Jan 27</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-medium">v2</span>
+                        <span class="text-gray-500">Reduced Module 3.3</span>
+                      </div>
+                      <span class="text-gray-500">Jan 22</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-medium">v1</span>
+                        <span class="text-gray-500">Initial scope</span>
+                      </div>
+                      <span class="text-gray-500">Jan 15</span>
+                    </div>
+                  </div>
+                  <button class="w-full mt-4 text-sm text-indigo-600 hover:text-indigo-800">View diff →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Technical SOW Builder -->
+    <div class="slide" data-slide="7">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: SOW Builder</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Technical Scope Builder</h2>
+          <p class="text-gray-600 mt-2">Build VHC-quality scopes with structured modules — not freeform docs</p>
+        </div>
+
+        <div class="mock-screen overflow-hidden">
+          <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button class="text-gray-400 hover:text-gray-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <div>
+                <h2 class="font-semibold text-gray-900">VHC — Technical SOW</h2>
+                <p class="text-sm text-gray-500">Version 3 • Draft</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-gray-500">Auto-saved</span>
+              <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Preview</button>
+              <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">Publish v3</button>
+            </div>
+          </div>
+
+          <div class="flex h-[500px]">
+            <!-- Module List -->
+            <div class="w-72 border-r bg-gray-50 p-4 overflow-y-auto">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-medium text-gray-700">Modules</span>
+                <button class="text-indigo-600 text-sm hover:text-indigo-800">+ Add</button>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-white rounded-lg p-3 border-2 border-indigo-500 cursor-pointer">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">3.1 Lead Intake</span>
+                    <span class="text-xs text-gray-500">55h</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-1 truncate">Immediate engagement</p>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-gray-200 cursor-pointer hover:border-gray-300">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">3.2 Eligibility</span>
+                    <span class="text-xs text-gray-500">55h</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-1 truncate">ITF Coordination</p>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-gray-200 cursor-pointer hover:border-gray-300">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">3.3 Doc Chase</span>
+                    <span class="text-xs text-gray-500">85h</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-1 truncate">FDC Readiness</p>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-gray-200 cursor-pointer hover:border-gray-300">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">3.4 Dashboard</span>
+                    <span class="text-xs text-gray-500">75h</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-1 truncate">Daily visibility</p>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-gray-200 cursor-pointer hover:border-gray-300">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">5. Discovery/Test</span>
+                    <span class="text-xs text-gray-500">130h</span>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-1 truncate">Testing & deployment</p>
+                </div>
+              </div>
+              <div class="mt-6 p-4 bg-indigo-50 rounded-lg">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-indigo-700">Total Hours</span>
+                  <span class="font-bold text-indigo-700">400h</span>
+                </div>
+                <div class="flex items-center justify-between text-sm mt-2">
+                  <span class="text-indigo-700">Confidence</span>
+                  <span class="font-bold text-indigo-700">88%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Module Editor -->
+            <div class="flex-1 p-6 overflow-y-auto">
+              <div class="max-w-3xl">
+                <div class="mb-6">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Module Name</label>
+                  <input type="text" value="Lead Intake & Immediate Engagement" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Objective</label>
+                    <textarea rows="2" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">Ensure every lead is contacted immediately so no opportunity cools.</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Outcome</label>
+                    <textarea rows="2" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm">Every inbound call answered. Every form triggers callback within minutes.</textarea>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Platforms</label>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm flex items-center gap-1">Retell AI <button class="ml-1 text-purple-400 hover:text-purple-600">×</button></span>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm flex items-center gap-1">n8n <button class="ml-1 text-orange-400 hover:text-orange-600">×</button></span>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm flex items-center gap-1">Maximizer <button class="ml-1 text-blue-400 hover:text-blue-600">×</button></span>
+                    <button class="px-3 py-1 border border-dashed rounded-full text-sm text-gray-500 hover:border-gray-400">+ Add</button>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Triggers</label>
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                      <input type="text" value="Inbound call to Vera's number" class="flex-1 px-3 py-1.5 border rounded text-sm">
+                      <button class="text-gray-400 hover:text-red-500">×</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                      <input type="text" value="Website form webhook received" class="flex-1 px-3 py-1.5 border rounded text-sm">
+                      <button class="text-gray-400 hover:text-red-500">×</button>
+                    </div>
+                    <button class="text-sm text-indigo-600 hover:text-indigo-800">+ Add trigger</button>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Automation Logic</label>
+                  <div class="border rounded-lg p-4 bg-gray-50">
+                    <div class="mb-3">
+                      <span class="text-xs font-medium text-gray-500 uppercase">A) Inbound Call Handling</span>
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-700 pl-4">
+                      <div class="flex items-start gap-2">
+                        <span class="text-gray-400">1.</span>
+                        <span>Retell answers call with Vera greeting</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-gray-400">2.</span>
+                        <span>Vera states call is recorded, asks consent</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-gray-400">3.</span>
+                        <span>Vera asks: "Are you calling about yourself or someone you care for?"</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-gray-400">4.</span>
+                        <span>Based on response, classify as Veteran, Surviving Spouse, or Proxy</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <span class="text-gray-400">5.</span>
+                        <span class="text-indigo-600">Function call: Create/update lead in Maximizer</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Hours Estimate</label>
+                    <div class="flex items-center gap-2">
+                      <input type="number" value="55" class="w-24 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+                      <span class="text-gray-500">hours</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confidence</label>
+                    <select class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+                      <option>High (80%+)</option>
+                      <option>Medium (60-80%)</option>
+                      <option>Low (&lt;60%)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Similar Modules Panel -->
+            <div class="w-64 border-l bg-gray-50 p-4">
+              <span class="text-sm font-medium text-gray-700">Similar Modules</span>
+              <p class="text-xs text-gray-500 mt-1 mb-4">From past scopes</p>
+              <div class="space-y-3">
+                <div class="bg-white rounded-lg p-3 border border-gray-200">
+                  <p class="text-sm font-medium text-gray-900">BML Voice Intake</p>
+                  <p class="text-xs text-gray-500">Blue Mountain Loan</p>
+                  <p class="text-xs text-indigo-600 mt-1">48 hours</p>
+                </div>
+                <div class="bg-white rounded-lg p-3 border border-gray-200">
+                  <p class="text-sm font-medium text-gray-900">Synergy Call Flow</p>
+                  <p class="text-xs text-gray-500">Synergy One</p>
+                  <p class="text-xs text-indigo-600 mt-1">52 hours</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Delivery View -->
+    <div class="slide" data-slide="8">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: Delivery View</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Project Health at a Glance</h2>
+          <p class="text-gray-600 mt-2">Hours vs scope, progress by module, scope creep alerts — no manual assembly</p>
+        </div>
+
+        <div class="mock-screen overflow-hidden">
+          <div class="bg-white border-b px-6 py-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-semibold text-gray-900">W23 — Delivery Report</h2>
+                <p class="text-sm text-gray-500">Coco + Dean • Week 8 of 12</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Export PDF</button>
+                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Send to Slack</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gray-50">
+            <!-- Top Stats -->
+            <div class="grid grid-cols-4 gap-4 mb-6">
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Overall Progress</p>
+                <p class="text-2xl font-bold text-gray-900">65%</p>
+                <div class="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+                  <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Hours Used</p>
+                <p class="text-2xl font-bold text-gray-900">284 / 400</p>
+                <p class="text-xs text-amber-600 mt-1">71% of budget</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Scope Adherence</p>
+                <p class="text-2xl font-bold text-emerald-600">92%</p>
+                <p class="text-xs text-gray-500 mt-1">On track</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Scope Creep Items</p>
+                <p class="text-2xl font-bold text-amber-600">3</p>
+                <p class="text-xs text-amber-600 mt-1">Needs review</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+              <!-- Module Progress -->
+              <div class="col-span-2 bg-white rounded-xl shadow-sm p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Module Progress</h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm text-gray-700">Module 1: Lead Gen Setup</span>
+                      <span class="text-sm text-gray-500">45/50h</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span class="text-xs text-emerald-600 font-medium">Done</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm text-gray-700">Module 2: Coco Build</span>
+                      <span class="text-sm text-gray-500">78/80h</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 95%"></div>
+                      </div>
+                      <span class="text-xs text-emerald-600 font-medium">95%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm text-gray-700">Module 3: Dean Build</span>
+                      <span class="text-sm text-amber-600">95/90h ⚠️</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2">
+                        <div class="bg-amber-500 h-2 rounded-full" style="width: 70%"></div>
+                      </div>
+                      <span class="text-xs text-amber-600 font-medium">70% (over hrs)</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm text-gray-700">Module 4: Integration</span>
+                      <span class="text-sm text-gray-500">35/80h</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2">
+                        <div class="bg-blue-500 h-2 rounded-full" style="width: 40%"></div>
+                      </div>
+                      <span class="text-xs text-blue-600 font-medium">40%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm text-gray-700">Module 5: Testing</span>
+                      <span class="text-sm text-gray-500">31/100h</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 bg-gray-200 rounded-full h-2">
+                        <div class="bg-gray-400 h-2 rounded-full" style="width: 20%"></div>
+                      </div>
+                      <span class="text-xs text-gray-500 font-medium">20%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scope Creep -->
+              <div class="bg-white rounded-xl shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="font-semibold text-gray-900">Scope Creep</h3>
+                  <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">3 items</span>
+                </div>
+                <div class="space-y-3">
+                  <div class="p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <p class="text-sm font-medium text-gray-900">Add email notifications</p>
+                    <p class="text-xs text-gray-500 mt-1">From call Jan 22</p>
+                    <p class="text-xs text-amber-700 mt-2">+8 hours if accepted</p>
+                  </div>
+                  <div class="p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <p class="text-sm font-medium text-gray-900">Custom reporting dashboard</p>
+                    <p class="text-xs text-gray-500 mt-1">From call Jan 24</p>
+                    <p class="text-xs text-amber-700 mt-2">+15 hours if accepted</p>
+                  </div>
+                  <div class="p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <p class="text-sm font-medium text-gray-900">Salesforce sync</p>
+                    <p class="text-xs text-gray-500 mt-1">From call Jan 26</p>
+                    <p class="text-xs text-amber-700 mt-2">+20 hours if accepted</p>
+                  </div>
+                </div>
+                <button class="w-full mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">Review & Decide</button>
+              </div>
+            </div>
+
+            <!-- Recent Transcripts -->
+            <div class="mt-6 bg-white rounded-xl shadow-sm p-6">
+              <h3 class="font-semibold text-gray-900 mb-4">Recent Meeting Transcripts</h3>
+              <div class="grid grid-cols-4 gap-4">
+                <div class="border rounded-lg p-4 hover:border-indigo-300 cursor-pointer">
+                  <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 rounded bg-purple-100 flex items-center justify-center">
+                      <span class="text-purple-600 text-xs font-medium">F</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-gray-900">Week 8 Check-in</p>
+                      <p class="text-xs text-gray-500">Jan 26, 2025</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 line-clamp-2">Discussed Dean integration blockers. Client requested...</p>
+                </div>
+                <div class="border rounded-lg p-4 hover:border-indigo-300 cursor-pointer">
+                  <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 rounded bg-purple-100 flex items-center justify-center">
+                      <span class="text-purple-600 text-xs font-medium">F</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-gray-900">Sprint Review</p>
+                      <p class="text-xs text-gray-500">Jan 24, 2025</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 line-clamp-2">Demo of Coco lead scoring. Feedback positive...</p>
+                </div>
+                <div class="border rounded-lg p-4 hover:border-indigo-300 cursor-pointer">
+                  <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 rounded bg-purple-100 flex items-center justify-center">
+                      <span class="text-purple-600 text-xs font-medium">F</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-gray-900">Week 7 Check-in</p>
+                      <p class="text-xs text-gray-500">Jan 19, 2025</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 line-clamp-2">Progress update. Module 2 at 85%. Discussed...</p>
+                </div>
+                <div class="border rounded-lg p-4 hover:border-indigo-300 cursor-pointer">
+                  <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 rounded bg-purple-100 flex items-center justify-center">
+                      <span class="text-purple-600 text-xs font-medium">F</span>
+                    </div>
+                    <div>
+                      <p class="text-sm font-medium text-gray-900">Tech Deep Dive</p>
+                      <p class="text-xs text-gray-500">Jan 17, 2025</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-600 line-clamp-2">Integration architecture review with client tech...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Transcript to Proposal -->
+    <div class="slide" data-slide="9">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Intelligence: Proposal Generation</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Transcript → Proposal in Minutes</h2>
+          <p class="text-gray-600 mt-2">Claude extracts the key points, drafts a proposal — you review and refine</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Left: Transcript -->
+          <div class="mock-screen overflow-hidden">
+            <div class="bg-white border-b px-4 py-3">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-purple-100 flex items-center justify-center">
+                  <span class="text-purple-600 text-sm font-medium">F</span>
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900 text-sm">VHC Discovery Call</p>
+                  <p class="text-xs text-gray-500">Jan 15, 2025 • 45 min</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 bg-gray-50 h-[400px] overflow-y-auto text-sm space-y-4">
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Johnny (0:02)</p>
+                <p class="text-gray-700">"Tell me about the main challenge you're facing with your lead process."</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Client (0:15)</p>
+                <p class="text-gray-700 bg-yellow-100 px-1">"We have on an ongoing basis, you know, like 450 prospects that kind of get stuck in this production process of getting them their docs. And we end up, a sizable percentage of them drop off each month because lag time in following up."</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Johnny (1:02)</p>
+                <p class="text-gray-700">"What would success look like for you?"</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Client (1:15)</p>
+                <p class="text-gray-700 bg-yellow-100 px-1">"We need the ability to really step up the scale of contact and follow up on those queries to the client and family and stay on top of them like a fly on shed."</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Johnny (2:30)</p>
+                <p class="text-gray-700">"What's the business impact if you solve this?"</p>
+              </div>
+              <div>
+                <p class="text-xs text-gray-500 mb-1">Client (2:45)</p>
+                <p class="text-gray-700 bg-green-100 px-1">"Only need to convert three or four previously lost leads to break even."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Generated Proposal -->
+          <div class="mock-screen overflow-hidden">
+            <div class="bg-white border-b px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-amber-100 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900 text-sm">AI-Generated Draft</p>
+                  <p class="text-xs text-gray-500">Ready for review</p>
+                </div>
+              </div>
+              <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">Draft</span>
+            </div>
+            <div class="p-4 bg-white h-[400px] overflow-y-auto text-sm">
+              <div class="mb-6">
+                <h3 class="font-bold text-gray-900 mb-2">Vera — Enrollment Advocate</h3>
+                <p class="text-gray-600 text-sm">AI Employee for Veterans Home Care</p>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-red-100 text-red-600 flex items-center justify-center text-xs">!</span>
+                  Problem Identified
+                </h4>
+                <p class="text-gray-700 text-sm">VHC receives ~2,000 leads/month but only converts ~50 to submitted claims. 450+ prospects remain stuck in work-in-process due to insufficient follow-up capacity, leading to significant drop-off.</p>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-green-100 text-green-600 flex items-center justify-center text-xs">✓</span>
+                  Proposed Solution
+                </h4>
+                <p class="text-gray-700 text-sm">Vera will handle persistent follow-up, immediate lead engagement, and document chase coordination — enabling VHC's human team to focus on complex cases while ensuring no lead goes cold.</p>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-gray-900 text-sm mb-2 flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-blue-100 text-blue-600 flex items-center justify-center text-xs">$</span>
+                  ROI Threshold
+                </h4>
+                <p class="text-gray-700 text-sm">Client stated: "Only need to convert 3-4 previously lost leads to break even."</p>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-gray-900 text-sm mb-2">Suggested Modules</h4>
+                <ul class="space-y-2 text-gray-700 text-sm">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Lead Intake & Immediate Engagement</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Eligibility Qualification & ITF Coordination</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Document Chase & FDC Readiness</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>Dashboard & Daily Visibility</li>
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t flex items-center gap-2">
+                <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm">Accept & Edit</button>
+                <button class="px-4 py-2 border rounded-lg text-gray-600 text-sm">Regenerate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-indigo-50 rounded-xl p-6 text-center">
+          <p class="text-indigo-900 font-medium">What used to take 2-3 hours now takes 15 minutes</p>
+          <p class="text-indigo-700 text-sm mt-1">Claude extracts key quotes, identifies problem/solution, suggests modules — you refine and approve</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Executive Dashboard -->
+    <div class="slide" data-slide="10">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Screen: Executive View</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Leadership Dashboard</h2>
+          <p class="text-gray-600 mt-2">Portfolio health, risks, and velocity — for Eric, Scott, and leadership</p>
+        </div>
+
+        <div class="mock-screen overflow-hidden">
+          <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <h2 class="font-semibold text-gray-900">Executive Dashboard</h2>
+              <select class="text-sm border rounded-lg px-3 py-1.5 text-gray-600">
+                <option>Last 30 Days</option>
+                <option>Last 90 Days</option>
+                <option>This Quarter</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Export</button>
+            </div>
+          </div>
+
+          <div class="p-6 bg-gray-50">
+            <!-- Top Stats -->
+            <div class="grid grid-cols-5 gap-4 mb-6">
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Total Pipeline</p>
+                <p class="text-2xl font-bold text-gray-900">$1.8M</p>
+                <p class="text-xs text-green-600 mt-1">↑ 24% vs last month</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Deals in Scoping</p>
+                <p class="text-2xl font-bold text-gray-900">8</p>
+                <p class="text-xs text-gray-500 mt-1">$640K value</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">In Delivery</p>
+                <p class="text-2xl font-bold text-gray-900">12</p>
+                <p class="text-xs text-gray-500 mt-1">$980K value</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Avg Scope Confidence</p>
+                <p class="text-2xl font-bold text-amber-600">68%</p>
+                <p class="text-xs text-amber-600 mt-1">3 deals below 60%</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <p class="text-sm text-gray-500">Churn This Quarter</p>
+                <p class="text-2xl font-bold text-red-600">2</p>
+                <p class="text-xs text-gray-500 mt-1">Signal, BriefCatch</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6">
+              <!-- Pipeline Funnel -->
+              <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Pipeline Funnel</h3>
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between text-sm mb-1">
+                      <span class="text-gray-700">Proposal</span>
+                      <span class="text-gray-500">3 deals • $196K</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded h-6">
+                      <div class="bg-blue-400 h-6 rounded" style="width: 100%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-sm mb-1">
+                      <span class="text-gray-700">Feasibility</span>
+                      <span class="text-gray-500">2 deals • $148K</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded h-6">
+                      <div class="bg-amber-400 h-6 rounded" style="width: 75%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-sm mb-1">
+                      <span class="text-gray-700">Technical SOW</span>
+                      <span class="text-gray-500">2 deals • $148K</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded h-6">
+                      <div class="bg-purple-400 h-6 rounded" style="width: 75%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-sm mb-1">
+                      <span class="text-gray-700">Contracted</span>
+                      <span class="text-gray-500">1 deal • $48K</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded h-6">
+                      <div class="bg-green-400 h-6 rounded" style="width: 25%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Risk Heatmap -->
+              <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Risk Heatmap</h3>
+                <p class="text-xs text-gray-500 mb-4">Confidence vs Revenue</p>
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-100">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">Blue Mountain</p>
+                      <p class="text-xs text-gray-500">$100K • Feasibility</p>
+                    </div>
+                    <span class="confidence-low text-xs px-2 py-1 rounded">52%</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">Plain PHD</p>
+                      <p class="text-xs text-gray-500">$200K • Proposal</p>
+                    </div>
+                    <span class="confidence-med text-xs px-2 py-1 rounded">58%</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <div>
+                      <p class="font-medium text-gray-900 text-sm">Canon</p>
+                      <p class="text-xs text-gray-500">$100K • Proposal</p>
+                    </div>
+                    <span class="confidence-med text-xs px-2 py-1 rounded">68%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage Velocity -->
+              <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="font-semibold text-gray-900 mb-4">Stage Velocity</h3>
+                <p class="text-xs text-gray-500 mb-4">Avg days per stage</p>
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-700">Proposal → Feasibility</span>
+                    <span class="text-sm font-medium text-gray-900">4.2 days</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-700">Feasibility → SOW</span>
+                    <span class="text-sm font-medium text-amber-600">8.7 days ↑</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-700">SOW → Contracted</span>
+                    <span class="text-sm font-medium text-gray-900">3.1 days</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-700">Total Scoping Cycle</span>
+                    <span class="text-sm font-medium text-gray-900">16 days avg</span>
+                  </div>
+                </div>
+                <div class="mt-4 pt-4 border-t">
+                  <p class="text-xs text-gray-500">Bottleneck: Feasibility review taking longest</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivery Health -->
+            <div class="mt-6 bg-white rounded-xl shadow-sm p-6">
+              <h3 class="font-semibold text-gray-900 mb-4">Delivery Health Overview</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead>
+                    <tr class="text-left text-gray-500 border-b">
+                      <th class="pb-3 font-medium">Client</th>
+                      <th class="pb-3 font-medium">Employee</th>
+                      <th class="pb-3 font-medium">Phase</th>
+                      <th class="pb-3 font-medium">Progress</th>
+                      <th class="pb-3 font-medium">Hours</th>
+                      <th class="pb-3 font-medium">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y">
+                    <tr>
+                      <td class="py-3 font-medium text-gray-900">W23</td>
+                      <td class="py-3 text-gray-600">Coco, Dean</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Build</span></td>
+                      <td class="py-3">
+                        <div class="flex items-center gap-2">
+                          <div class="w-24 bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 65%"></div>
+                          </div>
+                          <span class="text-gray-600">65%</span>
+                        </div>
+                      </td>
+                      <td class="py-3 text-gray-600">284/400</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">On Track</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 font-medium text-gray-900">Adam Hodson</td>
+                      <td class="py-3 text-gray-600">Avery</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">Build</span></td>
+                      <td class="py-3">
+                        <div class="flex items-center gap-2">
+                          <div class="w-24 bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-amber-500 h-1.5 rounded-full" style="width: 48%"></div>
+                          </div>
+                          <span class="text-gray-600">48%</span>
+                        </div>
+                      </td>
+                      <td class="py-3 text-amber-600">215/200 ⚠️</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded text-xs">At Risk</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 font-medium text-gray-900">Heritage</td>
+                      <td class="py-3 text-gray-600">Foreman</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs">Discovery</span></td>
+                      <td class="py-3">
+                        <div class="flex items-center gap-2">
+                          <div class="w-24 bg-gray-200 rounded-full h-1.5">
+                            <div class="bg-purple-500 h-1.5 rounded-full" style="width: 15%"></div>
+                          </div>
+                          <span class="text-gray-600">15%</span>
+                        </div>
+                      </td>
+                      <td class="py-3 text-gray-600">45/500</td>
+                      <td class="py-3"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded text-xs">On Track</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: User Journeys -->
+    <div class="slide" data-slide="11">
+      <div class="max-w-6xl mx-auto px-6 py-12 fade-in">
+        <div class="text-center mb-12">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">How It Feels</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">A Day in the Life</h2>
+          <p class="text-gray-600 mt-2">Different users, different workflows — same system</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Sales -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-blue-600 p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white text-xl">J</div>
+                <div class="text-white">
+                  <p class="font-semibold">Johnny</p>
+                  <p class="text-sm text-blue-100">Sales / AE</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="text-blue-600 font-bold">9am</span>
+                  <p class="text-gray-700">Check pipeline board — see VHC ready for contract, Canon needs follow-up</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-blue-600 font-bold">10am</span>
+                  <p class="text-gray-700">New lead call recorded — upload transcript, get proposal draft in 10 min</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-blue-600 font-bold">2pm</span>
+                  <p class="text-gray-700">Click into Blue Mountain — see it's blocked on feasibility, ping engineering in Slack</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-blue-600 font-bold">4pm</span>
+                  <p class="text-gray-700">Send VHC proposal — export PDF from system with one click</p>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t">
+                <p class="text-gray-500 text-sm italic">"I never chase Tauseef for status anymore — it's all right there."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scoping -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white text-xl">T</div>
+                <div class="text-white">
+                  <p class="font-semibold">Tauseef</p>
+                  <p class="text-sm text-indigo-100">Field Engineering Lead</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="text-indigo-600 font-bold">9am</span>
+                  <p class="text-gray-700">Check inbox — 3 items need review: VHC SOW, Canon feasibility, new transcript</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-indigo-600 font-bold">10am</span>
+                  <p class="text-gray-700">Open SOW builder for VHC — add Module 3.4, adjust hours, publish v3</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-indigo-600 font-bold">1pm</span>
+                  <p class="text-gray-700">Generate feasibility pack for Canon — see similar past scope for reference</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-indigo-600 font-bold">3pm</span>
+                  <p class="text-gray-700">Review AI-generated proposal for new lead — edit, approve, move to Feasibility</p>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t">
+                <p class="text-gray-500 text-sm italic">"I went from 3 hours per scope to 45 minutes — and higher quality."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-emerald-600 p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white text-xl">D</div>
+                <div class="text-white">
+                  <p class="font-semibold">Devin</p>
+                  <p class="text-sm text-emerald-100">Head of Delivery</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="text-emerald-600 font-bold">9am</span>
+                  <p class="text-gray-700">Check delivery dashboard — Adam Hodson flagged over hours, W23 on track</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-emerald-600 font-bold">11am</span>
+                  <p class="text-gray-700">Review scope creep items for W23 — decide to defer 2, accept 1 with change order</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-emerald-600 font-bold">2pm</span>
+                  <p class="text-gray-700">Client call for Adam Hodson — pull up project report, reference exact scope promises</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-emerald-600 font-bold">5pm</span>
+                  <p class="text-gray-700">Generate weekly digest — send to Slack, done in 2 clicks</p>
+                </div>
+              </div>
+              <div class="mt-6 pt-4 border-t">
+                <p class="text-gray-500 text-sm italic">"I know exactly what we promised and where we are — no more surprises."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Build Plan -->
+    <div class="slide" data-slide="12">
+      <div class="max-w-6xl mx-auto px-6 py-12 fade-in">
+        <div class="text-center mb-12">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Implementation</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">Phased Build Plan</h2>
+          <p class="text-gray-600 mt-2">Context foundation first, then visibility, then intelligence, then creation tools</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Phase 0 -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-gray-400">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-gray-400">PHASE 0</span>
+                  <span class="text-sm text-gray-500">1 week</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Data Foundation + Ingestion Layer</h3>
+                <p class="text-gray-600 mt-1">Supabase schema, Fathom API connection, import master scoping docs, SuperOps hours setup</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Week 1</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Database schema</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Fathom API ingestion</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Transcript → Client mapping</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Spreadsheet import</span>
+            </div>
+          </div>
+
+          <!-- Phase 1: Delivery Engine -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-emerald-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-emerald-600">PHASE 1</span>
+                  <span class="text-sm text-gray-500">2 weeks</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Delivery Engine + Real-Time Visibility</h3>
+                <p class="text-gray-600 mt-1">Project reports, transcript timeline per client, hours vs scope tracking, scope creep detection</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Weeks 2-3</p>
+                <p class="text-sm text-emerald-600">Technical accountability</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs">Project reports</span>
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs">Transcript timeline</span>
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs">SuperOps hours sync</span>
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs">Creep detection</span>
+            </div>
+          </div>
+
+          <!-- Phase 2: Pipeline Command Center -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-blue-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-blue-600">PHASE 2</span>
+                  <span class="text-sm text-gray-500">2 weeks</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Pipeline Command Center</h3>
+                <p class="text-gray-600 mt-1">Kanban pipeline, client detail pages with proposal/feasibility status, scoping checklist, search</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Weeks 4-5</p>
+                <p class="text-sm text-blue-600">Replaces spreadsheet</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Pipeline board</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Client detail pages</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Confidence scoring</span>
+              <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Deal status tracking</span>
+            </div>
+          </div>
+
+          <!-- Phase 3: AI Interaction Layer -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-amber-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-amber-600">PHASE 3</span>
+                  <span class="text-sm text-gray-500">2-3 weeks</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">AI Interaction Layer (Context Agent)</h3>
+                <p class="text-gray-600 mt-1">Query all transcripts, find scope similarities, identify reusable modules, answer client context questions</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Weeks 6-8</p>
+                <p class="text-sm text-amber-600">System thinks with you</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs">Transcript Q&A</span>
+              <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs">Scope similarity</span>
+              <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs">Reusable modules</span>
+              <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs">Cross-client insights</span>
+            </div>
+          </div>
+
+          <!-- Phase 4: Proposal Builder -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-purple-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-purple-600">PHASE 4</span>
+                  <span class="text-sm text-gray-500">2 weeks</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Proposal Builder</h3>
+                <p class="text-gray-600 mt-1">Transcript → proposal generation, AI-assisted drafts, problem/solution extraction, export to PDF</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Weeks 9-10</p>
+                <p class="text-sm text-purple-600">Accelerate sales cycle</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">AI draft generation</span>
+              <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Key quote extraction</span>
+              <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Module suggestions</span>
+              <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">PDF export</span>
+            </div>
+          </div>
+
+          <!-- Phase 5: Technical SOW Builder -->
+          <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-indigo-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-sm font-bold text-indigo-600">PHASE 5</span>
+                  <span class="text-sm text-gray-500">2-3 weeks</span>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900">Technical SOW Builder</h3>
+                <p class="text-gray-600 mt-1">Structured module editor, version control, hours estimation, feasibility packs, Juro export</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">Weeks 11-13</p>
+                <p class="text-sm text-indigo-600">VHC-quality scopes</p>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs">Module editor</span>
+              <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs">Versioning + diff</span>
+              <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs">Hours tracking</span>
+              <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs">Feasibility packs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <div class="inline-flex items-center gap-4 bg-indigo-50 rounded-xl px-8 py-4">
+            <div class="text-left">
+              <p class="text-sm text-indigo-600 font-medium">Ready to Build?</p>
+              <p class="text-indigo-900">Starting with Delivery Engine + Ingestion</p>
+            </div>
+            <div class="w-px h-10 bg-indigo-200"></div>
+            <div class="text-left">
+              <p class="text-3xl font-bold text-indigo-600">~13 weeks</p>
+              <p class="text-sm text-indigo-600">Full system operational</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 13: AI Interaction Layer Detail -->
+    <div class="slide" data-slide="13">
+      <div class="max-w-7xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Phase 3 Deep Dive</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">AI Context Agent</h2>
+          <p class="text-gray-600 mt-2">Ask anything about any client — the system finds the answer across all transcripts and scopes</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-8">
+          <!-- Chat Interface Mock -->
+          <div class="mock-screen overflow-hidden">
+            <div class="bg-white border-b px-4 py-3 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </div>
+              <div>
+                <p class="font-medium text-gray-900 text-sm">Context Agent</p>
+                <p class="text-xs text-gray-500">Querying 847 transcripts • 27 clients</p>
+              </div>
+            </div>
+            <div class="p-4 bg-gray-50 h-[420px] overflow-y-auto space-y-4">
+              <!-- User Question 1 -->
+              <div class="flex justify-end">
+                <div class="bg-indigo-600 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-[80%]">
+                  <p class="text-sm">What modules are similar between Adam Hodson and Heritage scopes?</p>
+                </div>
+              </div>
+              <!-- AI Response 1 -->
+              <div class="flex justify-start">
+                <div class="bg-white border rounded-2xl rounded-bl-md px-4 py-3 max-w-[85%] shadow-sm">
+                  <p class="text-sm text-gray-800 mb-3">I found <span class="font-semibold">3 similar modules</span> between Adam Hodson (Avery) and Heritage (Foreman):</p>
+                  <div class="space-y-2 text-sm">
+                    <div class="bg-amber-50 rounded-lg p-2 border border-amber-100">
+                      <p class="font-medium text-amber-800">1. Meeting Context Retention</p>
+                      <p class="text-amber-700 text-xs">Both need Fathom integration → action item extraction → context storage</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-lg p-2 border border-amber-100">
+                      <p class="font-medium text-amber-800">2. Task Management</p>
+                      <p class="text-amber-700 text-xs">Adam: 35h scoped | Heritage: 45h scoped — nearly identical logic</p>
+                    </div>
+                    <div class="bg-amber-50 rounded-lg p-2 border border-amber-100">
+                      <p class="font-medium text-amber-800">3. Email Context Ingestion</p>
+                      <p class="text-amber-700 text-xs">Both parse emails → extract client mentions → store in Supabase</p>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-3">Sources: Adam Hodson SOW v2, Heritage Foreman SOW v1, Week 4 call transcripts</p>
+                </div>
+              </div>
+              <!-- User Question 2 -->
+              <div class="flex justify-end">
+                <div class="bg-indigo-600 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-[80%]">
+                  <p class="text-sm">What did W23 say about lead quality in Week 6?</p>
+                </div>
+              </div>
+              <!-- AI Response 2 -->
+              <div class="flex justify-start">
+                <div class="bg-white border rounded-2xl rounded-bl-md px-4 py-3 max-w-[85%] shadow-sm">
+                  <p class="text-sm text-gray-800 mb-2">From the <span class="font-semibold">Week 6 Check-in</span> (Jan 12, 2025):</p>
+                  <div class="bg-gray-100 rounded-lg p-3 text-sm italic text-gray-700 border-l-4 border-indigo-400">
+                    "The leads Coco is generating are good quality, but we're seeing a 30% drop-off in the enrichment step. The data from Apollo isn't matching what we expected."
+                  </div>
+                  <p class="text-sm text-gray-800 mt-3">This led to the <span class="font-semibold">scope adjustment</span> in Week 7 where you added the data validation module (+12 hours).</p>
+                  <p class="text-xs text-gray-500 mt-2">Source: W23 Week 6 transcript, Scope v3 change log</p>
+                </div>
+              </div>
+              <!-- User Question 3 -->
+              <div class="flex justify-end">
+                <div class="bg-indigo-600 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-[80%]">
+                  <p class="text-sm">Which clients have voice intake modules?</p>
+                </div>
+              </div>
+              <!-- AI Response 3 -->
+              <div class="flex justify-start">
+                <div class="bg-white border rounded-2xl rounded-bl-md px-4 py-3 max-w-[85%] shadow-sm">
+                  <p class="text-sm text-gray-800 mb-2">Found <span class="font-semibold">4 clients</span> with voice intake modules:</p>
+                  <div class="space-y-1 text-sm">
+                    <div class="flex items-center justify-between py-1 border-b">
+                      <span class="text-gray-800">VHC (Vera)</span>
+                      <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">55h — Retell AI</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b">
+                      <span class="text-gray-800">Blue Mountain Loan</span>
+                      <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded">48h — Retell AI</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b">
+                      <span class="text-gray-800">Synergy One</span>
+                      <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded">52h — Retell AI</span>
+                    </div>
+                    <div class="flex items-center justify-between py-1">
+                      <span class="text-gray-800">Signal Group (churned)</span>
+                      <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">40h — Bland AI</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-2">Avg hours: 49h | Common platform: Retell AI (3/4)</p>
+                </div>
+              </div>
+            </div>
+            <!-- Input -->
+            <div class="bg-white border-t px-4 py-3">
+              <div class="flex items-center gap-2">
+                <input type="text" placeholder="Ask about any client, scope, or transcript..." class="flex-1 px-4 py-2 bg-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button class="p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capabilities List -->
+          <div class="space-y-4">
+            <div class="bg-white rounded-xl shadow-sm p-6">
+              <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </span>
+                What You Can Ask
+              </h3>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3">
+                  <span class="text-amber-500 mt-1">→</span>
+                  <div>
+                    <p class="font-medium text-gray-900 text-sm">Client Context</p>
+                    <p class="text-gray-600 text-xs">"What did Heritage say about their timeline?" • "When did W23 first mention Salesforce?"</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-amber-500 mt-1">→</span>
+                  <div>
+                    <p class="font-medium text-gray-900 text-sm">Scope Comparisons</p>
+                    <p class="text-gray-600 text-xs">"What's similar between these two scopes?" • "Which modules are reusable?"</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-amber-500 mt-1">→</span>
+                  <div>
+                    <p class="font-medium text-gray-900 text-sm">Pattern Detection</p>
+                    <p class="text-gray-600 text-xs">"Which clients use Retell?" • "What's the average hours for lead gen modules?"</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-amber-500 mt-1">→</span>
+                  <div>
+                    <p class="font-medium text-gray-900 text-sm">Decision History</p>
+                    <p class="text-gray-600 text-xs">"Why did we rescope Adam Hodson?" • "What led to Signal churning?"</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-6">
+              <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                </span>
+                Data Sources
+              </h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-gray-50 rounded-lg p-3 text-center">
+                  <p class="text-2xl font-bold text-gray-900">847</p>
+                  <p class="text-xs text-gray-500">Transcripts indexed</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-3 text-center">
+                  <p class="text-2xl font-bold text-gray-900">27</p>
+                  <p class="text-xs text-gray-500">Clients mapped</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-3 text-center">
+                  <p class="text-2xl font-bold text-gray-900">42</p>
+                  <p class="text-xs text-gray-500">Scope versions</p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-3 text-center">
+                  <p class="text-2xl font-bold text-gray-900">156</p>
+                  <p class="text-xs text-gray-500">Modules cataloged</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-200">
+              <h3 class="font-semibold text-amber-900 mb-2">Why This Matters</h3>
+              <p class="text-amber-800 text-sm">Instead of hunting through Fathom, Google Docs, and your spreadsheet — just ask. The agent searches everything and synthesizes the answer with sources.</p>
+              <div class="mt-4 flex items-center gap-2">
+                <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded">Delivery team</span>
+                <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded">Scoping</span>
+                <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded">Sales</span>
+                <span class="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded">Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: Technical Architecture -->
+    <div class="slide" data-slide="14">
+      <div class="max-w-6xl mx-auto px-6 py-8 fade-in">
+        <div class="text-center mb-8">
+          <span class="text-indigo-600 font-medium text-sm uppercase tracking-wider">Technical Architecture</span>
+          <h2 class="text-3xl font-bold text-gray-900 mt-2">How It All Connects</h2>
+          <p class="text-gray-600 mt-2">Ingestion → Storage → Intelligence → Interface</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+          <!-- Architecture Diagram -->
+          <div class="grid grid-cols-4 gap-4 mb-8">
+            <!-- Ingestion Layer -->
+            <div class="text-center">
+              <div class="bg-purple-100 rounded-xl p-4 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-purple-500 flex items-center justify-center mx-auto mb-2 text-white font-bold">1</div>
+                <h4 class="font-semibold text-purple-900">Ingestion</h4>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Fathom API</span>
+                  <p class="text-gray-500">All transcripts</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">SuperOps</span>
+                  <p class="text-gray-500">Hours data</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Spreadsheet</span>
+                  <p class="text-gray-500">Current clients</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Google Docs</span>
+                  <p class="text-gray-500">Existing SOWs</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Storage Layer -->
+            <div class="text-center">
+              <div class="bg-emerald-100 rounded-xl p-4 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center mx-auto mb-2 text-white font-bold">2</div>
+                <h4 class="font-semibold text-emerald-900">Storage</h4>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Supabase Postgres</span>
+                  <p class="text-gray-500">Structured data</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Vector Store</span>
+                  <p class="text-gray-500">Transcript embeddings</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">File Storage</span>
+                  <p class="text-gray-500">PDFs, exports</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Intelligence Layer -->
+            <div class="text-center">
+              <div class="bg-amber-100 rounded-xl p-4 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center mx-auto mb-2 text-white font-bold">3</div>
+                <h4 class="font-semibold text-amber-900">Intelligence</h4>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Claude API</span>
+                  <p class="text-gray-500">Context agent</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">RAG Pipeline</span>
+                  <p class="text-gray-500">Transcript search</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Summarization</span>
+                  <p class="text-gray-500">Weekly digests</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Generation</span>
+                  <p class="text-gray-500">Proposal drafts</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interface Layer -->
+            <div class="text-center">
+              <div class="bg-blue-100 rounded-xl p-4 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center mx-auto mb-2 text-white font-bold">4</div>
+                <h4 class="font-semibold text-blue-900">Interface</h4>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Next.js App</span>
+                  <p class="text-gray-500">Main UI</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Chat Interface</span>
+                  <p class="text-gray-500">Context agent</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">Slack Bot</span>
+                  <p class="text-gray-500">Notifications</p>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-3 py-2 text-xs">
+                  <span class="font-medium">PDF Export</span>
+                  <p class="text-gray-500">Reports, SOWs</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Model -->
+          <div class="border-t pt-6">
+            <h4 class="font-semibold text-gray-900 mb-4 text-center">Core Data Model</h4>
+            <div class="flex items-center justify-center gap-3 flex-wrap">
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-indigo-700">clients</p>
+              </div>
+              <span class="text-gray-400">→</span>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-indigo-700">deals</p>
+              </div>
+              <span class="text-gray-400">→</span>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-indigo-700">scope_versions</p>
+              </div>
+              <span class="text-gray-400">→</span>
+              <div class="bg-indigo-50 border border-indigo-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-indigo-700">modules</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-center gap-3 flex-wrap mt-3">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-emerald-700">transcripts</p>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-emerald-700">hours_entries</p>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-amber-700">change_requests</p>
+              </div>
+              <div class="bg-purple-50 border border-purple-200 rounded-lg px-4 py-2">
+                <p class="font-mono text-sm text-purple-700">proposals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-2xl font-bold text-indigo-600">Supabase</p>
+            <p class="text-gray-500 text-sm">Database + Auth + Storage + Edge Functions</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-2xl font-bold text-indigo-600">Next.js</p>
+            <p class="text-gray-500 text-sm">React frontend + API routes + Vercel deploy</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 shadow-sm">
+            <p class="text-2xl font-bold text-indigo-600">Claude</p>
+            <p class="text-gray-500 text-sm">Context agent + Summarization + Generation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 14;
+
+    function showSlide(n) {
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach(slide => slide.classList.remove('active'));
+      
+      if (n > totalSlides) currentSlide = 1;
+      if (n < 1) currentSlide = totalSlides;
+      
+      document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+      document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      currentSlide++;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide--;
+      showSlide(currentSlide);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // Initialize
+    showSlide(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dana — Full System Architecture Blueprint</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0B0F1A; color: #E2E8F0; overflow-x: hidden; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Navigation */
+  .nav-item { cursor: pointer; padding: 10px 16px; border-radius: 8px; transition: all 0.2s; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .nav-item:hover { background: rgba(99, 102, 241, 0.15); }
+  .nav-item.active { background: rgba(99, 102, 241, 0.25); color: #818CF8; border-left: 2px solid #818CF8; }
+
+  /* Sections */
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card { background: #141928; border: 1px solid #1E293B; border-radius: 12px; }
+  .card-dark { background: #0F1320; border: 1px solid #1E293B; border-radius: 12px; }
+  .card-accent { background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(99,102,241,0.02)); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; }
+
+  /* Architecture boxes */
+  .arch-box { background: #141928; border: 1px solid #2D3748; border-radius: 10px; padding: 16px; transition: all 0.2s; }
+  .arch-box:hover { border-color: #4F46E5; transform: translateY(-2px); }
+  .arch-box-indigo { border-color: rgba(99,102,241,0.4); background: rgba(99,102,241,0.06); }
+  .arch-box-emerald { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.06); }
+  .arch-box-amber { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.06); }
+  .arch-box-rose { border-color: rgba(244,63,94,0.4); background: rgba(244,63,94,0.06); }
+  .arch-box-cyan { border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.06); }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
+  .tag-indigo { background: rgba(99,102,241,0.15); color: #A5B4FC; }
+  .tag-emerald { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+  .tag-amber { background: rgba(245,158,11,0.15); color: #FCD34D; }
+  .tag-rose { background: rgba(244,63,94,0.15); color: #FDA4AF; }
+  .tag-cyan { background: rgba(6,182,212,0.15); color: #67E8F9; }
+  .tag-gray { background: rgba(148,163,184,0.15); color: #94A3B8; }
+
+  /* Connection lines */
+  .connector { position: relative; }
+  .connector::after { content: ''; position: absolute; width: 2px; height: 24px; background: #2D3748; left: 50%; bottom: -24px; }
+
+  /* Code block */
+  .code-block { background: #0B0F1A; border: 1px solid #1E293B; border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; color: #94A3B8; }
+  .code-block .keyword { color: #C084FC; }
+  .code-block .string { color: #86EFAC; }
+  .code-block .comment { color: #475569; }
+  .code-block .type { color: #67E8F9; }
+  .code-block .fn { color: #FCD34D; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .data-table th { background: #0F1320; color: #94A3B8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 16px; text-align: left; border-bottom: 1px solid #1E293B; }
+  .data-table td { padding: 10px 16px; border-bottom: 1px solid #141928; font-size: 13px; color: #CBD5E1; }
+  .data-table tr:hover td { background: rgba(99,102,241,0.04); }
+
+  /* Flow arrow */
+  .flow-arrow { color: #4F46E5; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .flow-arrow-down { transform: rotate(90deg); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0B0F1A; }
+  ::-webkit-scrollbar-thumb { background: #2D3748; border-radius: 3px; }
+
+  /* Phase timeline */
+  .phase-bar { height: 6px; border-radius: 3px; position: relative; }
+  .phase-bar::after { content: attr(data-weeks); position: absolute; right: 0; top: -22px; font-size: 11px; color: #64748B; }
+
+  /* Pulse dot */
+  .pulse { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .gradient-text { background: linear-gradient(135deg, #818CF8, #6EE7B7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+</style>
+</head>
+<body>
+<div style="display: flex; min-height: 100vh;">
+  <!-- Sidebar Navigation -->
+  <nav style="width: 240px; min-width: 240px; border-right: 1px solid #1E293B; padding: 24px 12px; position: fixed; height: 100vh; overflow-y: auto; background: #0B0F1A; z-index: 10;">
+    <div style="margin-bottom: 32px; padding: 0 8px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+        <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #4F46E5, #06B6D4); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white;">D</div>
+        <div>
+          <div style="font-weight: 700; font-size: 15px; color: #F1F5F9;">Dana</div>
+          <div style="font-size: 10px; color: #64748B; font-weight: 500; letter-spacing: 0.5px;">SYSTEM ARCHITECTURE</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 8px; padding: 0 8px; font-size: 10px; color: #475569; font-weight: 600; letter-spacing: 1px;">OVERVIEW</div>
+    <div class="nav-item active" onclick="showSection('purpose')">Purpose & Vision</div>
+    <div class="nav-item" onclick="showSection('system')">System Architecture</div>
+
+    <div style="margin: 16px 0 8px; padding: 0 8px; font-size: 10px; color: #475569; font-weight: 600; letter-spacing: 1px;">INFRASTRUCTURE</div>
+    <div class="nav-item" onclick="showSection('data')">Data Model</div>
+    <div class="nav-item" onclick="showSection('mcp')">MCP Servers</div>
+    <div class="nav-item" onclick="showSection('agent')">Agent Architecture</div>
+    <div class="nav-item" onclick="showSection('integrations')">Integrations</div>
+
+    <div style="margin: 16px 0 8px; padding: 0 8px; font-size: 10px; color: #475569; font-weight: 600; letter-spacing: 1px;">CAPABILITIES</div>
+    <div class="nav-item" onclick="showSection('internal')">Internal Operations</div>
+    <div class="nav-item" onclick="showSection('client')">Client Concierge</div>
+    <div class="nav-item" onclick="showSection('skills')">Skills & Tools</div>
+
+    <div style="margin: 16px 0 8px; padding: 0 8px; font-size: 10px; color: #475569; font-weight: 600; letter-spacing: 1px;">EXECUTION</div>
+    <div class="nav-item" onclick="showSection('stack')">Tech Stack</div>
+    <div class="nav-item" onclick="showSection('build')">Build Plan</div>
+    <div class="nav-item" onclick="showSection('dataflow')">Data Flows</div>
+  </nav>
+
+  <!-- Main Content -->
+  <main style="margin-left: 240px; flex: 1; padding: 40px 48px; max-width: 1100px;">
+
+    <!-- SECTION: Purpose & Vision -->
+    <div class="section active" id="sec-purpose">
+      <div style="margin-bottom: 48px;">
+        <div class="tag tag-indigo" style="margin-bottom: 12px;">WHY WE'RE BUILDING THIS</div>
+        <h1 style="font-size: 36px; font-weight: 800; color: #F1F5F9; line-height: 1.2; margin-bottom: 12px;">Dana is Supernal's<br><span class="gradient-text">AI Employee for Operations</span></h1>
+        <p style="font-size: 16px; color: #94A3B8; max-width: 640px; line-height: 1.7;">Not a dashboard. Not a chatbot. An autonomous agent that manages scoping, delivery, and client communication — built on Claude, deployed through Claude Code.</p>
+      </div>
+
+      <!-- Problem -->
+      <div class="card" style="padding: 28px; margin-bottom: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F87171; margin-bottom: 16px; letter-spacing: 0.5px;">THE PROBLEM</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #F87171; margin-top: 7px; flex-shrink: 0;"></div>
+            <div><span style="color: #E2E8F0; font-weight: 500;">Context scattered</span><span style="color: #64748B;"> — scopes in Docs, hours in SuperOps, transcripts in Fathom, knowledge in people's heads</span></div>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #F87171; margin-top: 7px; flex-shrink: 0;"></div>
+            <div><span style="color: #E2E8F0; font-weight: 500;">Hours estimation at 50-60% confidence</span><span style="color: #64748B;"> — no historical data to calibrate against past scopes</span></div>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #F87171; margin-top: 7px; flex-shrink: 0;"></div>
+            <div><span style="color: #E2E8F0; font-weight: 500;">Feasibility misalignment</span><span style="color: #64748B;"> — discovered post-contract, causing scope creep and churn</span></div>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #F87171; margin-top: 7px; flex-shrink: 0;"></div>
+            <div><span style="color: #E2E8F0; font-weight: 500;">No technical accountability</span><span style="color: #64748B;"> — Mason efficiency invisible, no hours-to-scope correlation</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solution -->
+      <div class="card-accent" style="padding: 28px; margin-bottom: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #818CF8; margin-bottom: 16px; letter-spacing: 0.5px;">THE SOLUTION</h3>
+        <p style="color: #CBD5E1; line-height: 1.7; margin-bottom: 20px;">Dana operates on a structured knowledge layer (Client OS) that consolidates all scoping and delivery data. She monitors, reasons, drafts, and acts across internal tools — turning passive data into proactive operations.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+          <div class="card-dark" style="padding: 16px;">
+            <div style="font-size: 24px; font-weight: 800; color: #818CF8;">Client OS</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">The Brain — structured knowledge, data model, business rules</div>
+          </div>
+          <div class="card-dark" style="padding: 16px;">
+            <div style="font-size: 24px; font-weight: 800; color: #6EE7B7;">Dana</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">The Employee — reasons over data, takes actions, generates output</div>
+          </div>
+          <div class="card-dark" style="padding: 16px;">
+            <div style="font-size: 24px; font-weight: 800; color: #FCD34D;">Surfaces</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">Controls — dashboard UI, Slack, chat, client portal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-sided -->
+      <h3 style="font-size: 16px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Dual-Sided System</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 28px; height: 28px; border-radius: 6px; background: rgba(99,102,241,0.2); display: flex; align-items: center; justify-content: center;">
+              <svg width="14" height="14" fill="none" stroke="#818CF8" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <span style="font-weight: 700; color: #F1F5F9;">Internal Operations</span>
+          </div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">
+            Scoping engine, delivery monitoring, pipeline management, weekly digests, scope creep detection, proposal generation, SOW building, executive reporting
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-gray">Tauseef</span>
+            <span class="tag tag-gray">Devin</span>
+            <span class="tag tag-gray">Johnny</span>
+            <span class="tag tag-gray">Eric & Scott</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 28px; height: 28px; border-radius: 6px; background: rgba(16,185,129,0.2); display: flex; align-items: center; justify-content: center;">
+              <svg width="14" height="14" fill="none" stroke="#6EE7B7" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span style="font-weight: 700; color: #F1F5F9;">Client Concierge</span>
+          </div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">
+            Client portal, project status updates, milestone visibility, meeting recaps, next-step guidance — delivered through chat or embedded portal
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-gray">VHC</span>
+            <span class="tag tag-gray">W23</span>
+            <span class="tag tag-gray">Adam Hodson</span>
+            <span class="tag tag-gray">All Clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: System Architecture -->
+    <div class="section" id="sec-system">
+      <div class="tag tag-indigo" style="margin-bottom: 12px;">SYSTEM DESIGN</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Three-Layer Architecture</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Client OS is the brain. Dana is the employee. Surfaces are the controls. Built through Claude Code, connected via MCP.</p>
+
+      <!-- Layer Diagram -->
+      <div class="card" style="padding: 32px; margin-bottom: 24px;">
+        <!-- Layer 3: Surfaces -->
+        <div style="margin-bottom: 8px;">
+          <div style="font-size: 10px; color: #64748B; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">LAYER 3 — HUMAN INTERFACES</div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <div class="arch-box arch-box-amber" style="text-align: center;">
+              <div style="font-size: 13px; font-weight: 600; color: #FCD34D;">Dashboard UI</div>
+              <div style="font-size: 11px; color: #94A3B8;">Next.js + Vercel</div>
+            </div>
+            <div class="arch-box arch-box-amber" style="text-align: center;">
+              <div style="font-size: 13px; font-weight: 600; color: #FCD34D;">Slack</div>
+              <div style="font-size: 11px; color: #94A3B8;">Alerts, digests, Q&A</div>
+            </div>
+            <div class="arch-box arch-box-amber" style="text-align: center;">
+              <div style="font-size: 13px; font-weight: 600; color: #FCD34D;">Chat Interface</div>
+              <div style="font-size: 11px; color: #94A3B8;">Context agent</div>
+            </div>
+            <div class="arch-box arch-box-amber" style="text-align: center;">
+              <div style="font-size: 13px; font-weight: 600; color: #FCD34D;">Client Portal</div>
+              <div style="font-size: 11px; color: #94A3B8;">Concierge surface</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; padding: 6px 0; color: #2D3748;">▼ ▼ ▼ ▼</div>
+
+        <!-- Layer 2: Dana -->
+        <div style="margin-bottom: 8px;">
+          <div style="font-size: 10px; color: #64748B; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">LAYER 2 — DANA (AI EMPLOYEE)</div>
+          <div class="arch-box arch-box-emerald" style="padding: 20px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <div style="width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #059669, #06B6D4); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: white;">D</div>
+              <div>
+                <div style="font-weight: 700; color: #6EE7B7; font-size: 15px;">Dana — Claude Agent SDK</div>
+                <div style="font-size: 11px; color: #94A3B8;">Always-on agent | OODA loop | Tool-use orchestration</div>
+              </div>
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 6px;">
+                <div class="pulse" style="background: #6EE7B7;"></div>
+                <span style="font-size: 11px; color: #6EE7B7;">Running</span>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+              <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; color: #E2E8F0;">Observe</div>
+                <div style="font-size: 10px; color: #64748B;">Ingest data</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; color: #E2E8F0;">Orient</div>
+                <div style="font-size: 10px; color: #64748B;">Reason + compare</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; color: #E2E8F0;">Decide</div>
+                <div style="font-size: 10px; color: #64748B;">Draft + recommend</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; color: #E2E8F0;">Act</div>
+                <div style="font-size: 10px; color: #64748B;">Execute + route</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 10px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 600; color: #E2E8F0;">Identity</div>
+                <div style="font-size: 10px; color: #64748B;">CLAUDE.md</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; padding: 6px 0; color: #2D3748;">▼ MCP Protocol ▼</div>
+
+        <!-- Layer 1: Client OS -->
+        <div>
+          <div style="font-size: 10px; color: #64748B; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">LAYER 1 — CLIENT OS (DATA BRAIN)</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+            <div class="arch-box arch-box-indigo">
+              <div style="font-size: 13px; font-weight: 600; color: #A5B4FC;">Supabase Postgres</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">clients, deals, scope_versions, modules, transcripts, hours_entries, change_requests, proposals</div>
+            </div>
+            <div class="arch-box arch-box-indigo">
+              <div style="font-size: 13px; font-weight: 600; color: #A5B4FC;">pgvector Store</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">transcript_chunks with 1536-dim embeddings, IVFFlat index, cosine similarity search</div>
+            </div>
+            <div class="arch-box arch-box-indigo">
+              <div style="font-size: 13px; font-weight: 600; color: #A5B4FC;">File Storage</div>
+              <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">PDF exports, generated SOWs, proposal PDFs, weekly digest archives</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; padding: 6px 0; color: #2D3748;">▲ Ingestion ▲</div>
+
+        <!-- Ingestion -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+          <div class="arch-box" style="text-align: center;">
+            <div style="font-size: 13px; font-weight: 600; color: #C084FC;">Fathom API</div>
+            <div style="font-size: 10px; color: #64748B;">Transcripts</div>
+          </div>
+          <div class="arch-box" style="text-align: center;">
+            <div style="font-size: 13px; font-weight: 600; color: #C084FC;">SuperOps</div>
+            <div style="font-size: 10px; color: #64748B;">Hours + Tickets</div>
+          </div>
+          <div class="arch-box" style="text-align: center;">
+            <div style="font-size: 13px; font-weight: 600; color: #C084FC;">Workbench</div>
+            <div style="font-size: 10px; color: #64748B;">Mason Status</div>
+          </div>
+          <div class="arch-box" style="text-align: center;">
+            <div style="font-size: 13px; font-weight: 600; color: #C084FC;">Imports</div>
+            <div style="font-size: 10px; color: #64748B;">CSV, Google Docs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claude Code Build Note -->
+      <div class="card" style="padding: 20px; border-left: 3px solid #818CF8;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <svg width="16" height="16" fill="none" stroke="#818CF8" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span style="font-weight: 700; color: #A5B4FC; font-size: 13px;">Built Through Claude Code</span>
+        </div>
+        <p style="font-size: 13px; color: #94A3B8; line-height: 1.6;">The entire system is developed using Claude Code. MCP servers are Claude Code plugins. Dana's identity lives in CLAUDE.md. Skills define her capabilities. The Next.js frontend, Supabase schema, and agent configuration are all managed as code in one repo: <span class="mono" style="color: #818CF8;">supernal-client-os</span>.</p>
+      </div>
+    </div>
+
+    <!-- SECTION: Data Model -->
+    <div class="section" id="sec-data">
+      <div class="tag tag-indigo" style="margin-bottom: 12px;">DATABASE SCHEMA</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Core Data Model</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Supabase Postgres with pgvector. Every table is accessible via both the Next.js frontend (Supabase client) and Dana (MCP server).</p>
+
+      <!-- ER Diagram -->
+      <div class="card" style="padding: 24px; margin-bottom: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Entity Relationships</h3>
+        <div class="code-block" style="font-size: 13px; line-height: 1.8;">
+<span class="type">clients</span> ─────< <span class="type">deals</span> ─────< <span class="type">scope_versions</span> ─────< <span class="type">modules</span>
+                   │
+        ┌──────────┼──────────┐
+        │          │          │
+        ▼          ▼          ▼
+  <span class="type">transcripts</span>  <span class="type">hours_entries</span>  <span class="type">change_requests</span>
+        │
+        ▼
+<span class="type">transcript_chunks</span> <span class="comment">← pgvector embeddings (1536-dim)</span>
+
+<span class="comment">Supporting: activity_log, notifications, weekly_digests, proposals</span>
+        </div>
+      </div>
+
+      <!-- Core Tables -->
+      <div class="card" style="padding: 24px; margin-bottom: 16px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Core Tables</h3>
+        <table class="data-table">
+          <thead><tr><th>Table</th><th>Key Columns</th><th>Purpose</th><th>Records (Est.)</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono" style="color: #818CF8;">clients</span></td><td style="font-size: 12px;">name, short_name, domain, primary_contact</td><td>Company/org we build for</td><td>~30</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">deals</span></td><td style="font-size: 12px;">employee_name, status (11 states), confidence_score, contract_value</td><td>Individual engagement per client</td><td>~50</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">scope_versions</span></td><td style="font-size: 12px;">deal_id, version_number (auto), status, total_hours</td><td>Versioned scope docs with diff</td><td>~150</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">modules</span></td><td style="font-size: 12px;">objective, outcome, platforms[], triggers, hours_estimate, hours_confidence</td><td>Individual scope modules (VHC format)</td><td>~500</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">transcripts</span></td><td style="font-size: 12px;">fathom_id, full_text, summary, action_items, participants[]</td><td>Fathom meeting transcripts</td><td>~850</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">transcript_chunks</span></td><td style="font-size: 12px;">content (~500 tokens), embedding vector(1536), speaker</td><td>RAG search via pgvector</td><td>~15,000</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">hours_entries</span></td><td style="font-size: 12px;">superops_id, date, hours, module_id, worker_name, billable</td><td>SuperOps time tracking</td><td>~5,000</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">change_requests</span></td><td style="font-size: 12px;">source (transcript/manual/email), status, hours_impact</td><td>Scope creep tracking</td><td>~200</td></tr>
+            <tr><td><span class="mono" style="color: #818CF8;">proposals</span></td><td style="font-size: 12px;">problem_statement, proposed_solution, suggested_modules, key_quotes</td><td>AI-generated proposal drafts</td><td>~100</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Key Views -->
+      <div class="card" style="padding: 24px; margin-bottom: 16px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Computed Views</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="arch-box">
+            <div style="font-size: 13px; font-weight: 600; color: #A5B4FC;" class="mono">v_deal_summary</div>
+            <div style="font-size: 12px; color: #94A3B8; margin-top: 4px;">Aggregated pipeline view — joins clients, latest scope, hours used, transcript count, pending creep items</div>
+          </div>
+          <div class="arch-box">
+            <div style="font-size: 13px; font-weight: 600; color: #A5B4FC;" class="mono">v_delivery_health</div>
+            <div style="font-size: 12px; color: #94A3B8; margin-top: 4px;">Delivery dashboard — hours %, health_status (on_track/watch/at_risk), last meeting date, target completion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enums -->
+      <div class="card" style="padding: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Deal Status Pipeline (Enum)</h3>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="tag tag-cyan">proposal</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-cyan">feasibility</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-cyan">technical_sow</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-emerald">contracted</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-emerald">discovery</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-emerald">build</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-emerald">testing</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-amber">hypercare</span>
+          <span style="color: #2D3748;">→</span>
+          <span class="tag tag-gray">maintenance</span>
+          <span style="color: #2D3748;">|</span>
+          <span class="tag tag-gray">complete</span>
+          <span style="color: #2D3748;">|</span>
+          <span class="tag tag-rose">churned</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: MCP Servers -->
+    <div class="section" id="sec-mcp">
+      <div class="tag tag-emerald" style="margin-bottom: 12px;">INTEGRATION BACKBONE</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">MCP Servers</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Model Context Protocol servers give Dana typed, structured access to every data source. Each server is a Claude Code plugin.</p>
+
+      <!-- MCP Server Cards -->
+      <div style="display: grid; gap: 16px;">
+        <!-- Supabase MCP -->
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(99,102,241,0.2); display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" fill="none" stroke="#818CF8" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 700; color: #F1F5F9;" class="mono">supernal-supabase-mcp</div>
+              <div style="font-size: 11px; color: #64748B;">Primary data access — reads and writes all Client OS tables</div>
+            </div>
+            <span class="tag tag-indigo" style="margin-left: auto;">CORE</span>
+          </div>
+          <div style="font-size: 12px; color: #94A3B8; margin-bottom: 12px;">Exposes the full Client OS data model to Dana via typed tool calls. Dana can query, create, update any entity.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag tag-gray">get_client</span>
+            <span class="tag tag-gray">list_deals</span>
+            <span class="tag tag-gray">get_scope_version</span>
+            <span class="tag tag-gray">create_module</span>
+            <span class="tag tag-gray">update_deal_status</span>
+            <span class="tag tag-gray">search_transcripts</span>
+            <span class="tag tag-gray">log_change_request</span>
+            <span class="tag tag-gray">create_proposal</span>
+            <span class="tag tag-gray">get_hours_summary</span>
+            <span class="tag tag-gray">semantic_search</span>
+          </div>
+        </div>
+
+        <!-- SuperOps MCP -->
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(245,158,11,0.2); display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" fill="none" stroke="#FCD34D" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 700; color: #F1F5F9;" class="mono">superops-mcp</div>
+              <div style="font-size: 11px; color: #64748B;">Browser-automated — Playwright wraps the SuperOps web app</div>
+            </div>
+            <span class="tag tag-amber" style="margin-left: auto;">BROWSER</span>
+          </div>
+          <div style="font-size: 12px; color: #94A3B8; margin-bottom: 12px;">Dana reads hours data, creates tickets, and updates project status through browser automation (SuperOps has no public API).</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag tag-gray">get_time_entries</span>
+            <span class="tag tag-gray">create_ticket</span>
+            <span class="tag tag-gray">update_ticket_status</span>
+            <span class="tag tag-gray">get_project_hours</span>
+            <span class="tag tag-gray">assign_ticket</span>
+          </div>
+        </div>
+
+        <!-- Workbench MCP -->
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(6,182,212,0.2); display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" fill="none" stroke="#67E8F9" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <div>
+              <div style="font-weight: 700; color: #F1F5F9;" class="mono">workbench-mcp</div>
+              <div style="font-size: 11px; color: #64748B;">Browser-automated — wraps the Mason build/debug/deploy platform</div>
+            </div>
+            <span class="tag tag-cyan" style="margin-left: auto;">BROWSER</span>
+          </div>
+          <div style="font-size: 12px; color: #94A3B8; margin-bottom: 12px;">Dana reads Mason deployment status, test results, and can trigger actions in Workbench for build operations.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="tag tag-gray">get_mason_status</span>
+            <span class="tag tag-gray">get_test_results</span>
+            <span class="tag tag-gray">trigger_deployment</span>
+            <span class="tag tag-gray">get_build_logs</span>
+          </div>
+        </div>
+
+        <!-- Existing MCP Servers -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+          <div class="card" style="padding: 16px;">
+            <div class="mono" style="font-size: 13px; font-weight: 600; color: #F1F5F9;">Slack MCP</div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 4px;">Post digests, alerts, route approvals, answer questions in channels</div>
+            <span class="tag tag-emerald" style="margin-top: 8px; display: inline-block;">CONNECTED</span>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="mono" style="font-size: 13px; font-weight: 600; color: #F1F5F9;">Google Drive MCP</div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 4px;">Read existing SOWs, proposals, client docs</div>
+            <span class="tag tag-emerald" style="margin-top: 8px; display: inline-block;">CONNECTED</span>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="mono" style="font-size: 13px; font-weight: 600; color: #F1F5F9;">Gmail MCP</div>
+            <div style="font-size: 11px; color: #64748B; margin-top: 4px;">Read client emails, detect scope changes, draft responses</div>
+            <span class="tag tag-emerald" style="margin-top: 8px; display: inline-block;">CONNECTED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Agent Architecture -->
+    <div class="section" id="sec-agent">
+      <div class="tag tag-emerald" style="margin-bottom: 12px;">CORE RUNTIME</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Agent Architecture</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Dana runs as a persistent agent via the Claude Agent SDK. Her identity, methodology, and tool routing live in CLAUDE.md.</p>
+
+      <!-- CLAUDE.md -->
+      <div class="card" style="padding: 24px; margin-bottom: 16px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">CLAUDE.md — Dana's Brain</h3>
+        <div class="code-block" style="font-size: 12px;">
+<span class="comment"># Dana — Supernal AI Employee</span>
+
+<span class="keyword">## Identity</span>
+<span class="string">You are Dana, Supernal's AI operations employee.</span>
+<span class="string">You manage scoping, delivery, and client communications.</span>
+
+<span class="keyword">## Methodology</span>
+<span class="comment">- 5-Phase Delivery: Discovery → Blueprint → Build → Launch → Optimize</span>
+<span class="comment">- Scoping Pipeline: Proposal → Feasibility → Technical SOW → Contracted → Delivery</span>
+<span class="comment">- Confidence scoring: High (80%+) / Medium (60-80%) / Low (<60%)</span>
+<span class="comment">- Module format: Objective, Outcome, Platforms, Triggers, Automation Logic, Hours</span>
+
+<span class="keyword">## Product Portfolio</span>
+<span class="comment">- Vault (data layer), Apps, Employees, Studio, Concierge, Care, Internal Tools</span>
+
+<span class="keyword">## Tool Routing</span>
+<span class="comment">- Client data → supernal-supabase-mcp</span>
+<span class="comment">- Hours / tickets → superops-mcp</span>
+<span class="comment">- Mason builds → workbench-mcp</span>
+<span class="comment">- Team comms → Slack MCP</span>
+<span class="comment">- Documents → Google Drive MCP</span>
+
+<span class="keyword">## Team Context</span>
+<span class="comment">- Tauseef: Field Engineering Lead (scoping)</span>
+<span class="comment">- Devin: Head of Delivery</span>
+<span class="comment">- Johnny: Sales / AE</span>
+<span class="comment">- Eric, Scott: Leadership</span>
+        </div>
+      </div>
+
+      <!-- Agent Loop -->
+      <div class="card" style="padding: 24px; margin-bottom: 16px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Agent Loop (OODA)</h3>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+          <div class="arch-box arch-box-cyan" style="text-align: center;">
+            <div style="font-size: 24px; font-weight: 800; color: #67E8F9;">1</div>
+            <div style="font-size: 14px; font-weight: 700; color: #E2E8F0;">Observe</div>
+            <div style="font-size: 11px; color: #94A3B8; margin-top: 6px;">Watch Fathom for new transcripts. Poll SuperOps for hours. Listen on Slack for mentions. Monitor scope change signals.</div>
+          </div>
+          <div class="arch-box arch-box-indigo" style="text-align: center;">
+            <div style="font-size: 24px; font-weight: 800; color: #A5B4FC;">2</div>
+            <div style="font-size: 14px; font-weight: 700; color: #E2E8F0;">Orient</div>
+            <div style="font-size: 11px; color: #94A3B8; margin-top: 6px;">Compare against scoping methodology. Check past scopes for similarity. Calculate burn rates. Assess confidence levels.</div>
+          </div>
+          <div class="arch-box arch-box-emerald" style="text-align: center;">
+            <div style="font-size: 24px; font-weight: 800; color: #6EE7B7;">3</div>
+            <div style="font-size: 14px; font-weight: 700; color: #E2E8F0;">Decide</div>
+            <div style="font-size: 11px; color: #94A3B8; margin-top: 6px;">Draft proposals, change orders, weekly digests. Recommend stage transitions. Flag risks with context.</div>
+          </div>
+          <div class="arch-box arch-box-amber" style="text-align: center;">
+            <div style="font-size: 24px; font-weight: 800; color: #FCD34D;">4</div>
+            <div style="font-size: 14px; font-weight: 700; color: #E2E8F0;">Act</div>
+            <div style="font-size: 11px; color: #94A3B8; margin-top: 6px;">Post to Slack. Update SuperOps. Write to Client OS database. Route for human approval when needed.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Runtime -->
+      <div class="card" style="padding: 24px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Runtime Configuration</h3>
+        <table class="data-table">
+          <thead><tr><th>Parameter</th><th>Value</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Runtime</td><td class="mono" style="color: #818CF8;">Claude Agent SDK</td><td>Persistent process, not request-response</td></tr>
+            <tr><td>Model</td><td class="mono" style="color: #818CF8;">claude-sonnet-4-5</td><td>Balanced speed + reasoning for tool orchestration</td></tr>
+            <tr><td>Hosting</td><td class="mono" style="color: #818CF8;">Dedicated server / Railway</td><td>Always-on, auto-restart, health checks</td></tr>
+            <tr><td>Trigger modes</td><td>Webhook + Scheduled + On-demand</td><td>Fathom webhook, cron for digests, Slack for queries</td></tr>
+            <tr><td>Approval gates</td><td>Configurable per action type</td><td>Auto-execute low-risk, route high-risk for approval</td></tr>
+            <tr><td>Identity</td><td class="mono" style="color: #818CF8;">CLAUDE.md</td><td>Methodology, product knowledge, team context, tool routing</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION: Integrations -->
+    <div class="section" id="sec-integrations">
+      <div class="tag tag-amber" style="margin-bottom: 12px;">EXTERNAL SYSTEMS</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Integration Architecture</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Four primary integrations. Fathom and Claude via API. SuperOps and Workbench via browser automation (Playwright).</p>
+
+      <div style="display: grid; gap: 16px;">
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #7C3AED; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white;">F</div>
+              <span style="font-weight: 700; color: #F1F5F9; font-size: 16px;">Fathom</span>
+            </div>
+            <span class="tag tag-emerald">REST API</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">DATA PULLED</div><div style="font-size: 13px; color: #CBD5E1;">All meeting transcripts, participants, action items, duration, timestamps. ~847 transcripts indexed.</div></div>
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">SYNC STRATEGY</div><div style="font-size: 13px; color: #CBD5E1;">Initial bulk import → 6-hour incremental sync → webhook on new recording. Auto-maps to clients via participant name + title matching.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #F59E0B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white;">S</div>
+              <span style="font-weight: 700; color: #F1F5F9; font-size: 16px;">SuperOps</span>
+            </div>
+            <span class="tag tag-amber">BROWSER AUTOMATION</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">DATA FLOW</div><div style="font-size: 13px; color: #CBD5E1;">Read: time entries, project status, ticket updates. Write: create tickets from scope modules, update status, assign team members.</div></div>
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">IMPLEMENTATION</div><div style="font-size: 13px; color: #CBD5E1;">Playwright-based MCP server. Maintains authenticated session. Dana translates Client OS scope → SuperOps project structure.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: #06B6D4; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white;">W</div>
+              <span style="font-weight: 700; color: #F1F5F9; font-size: 16px;">Workbench</span>
+            </div>
+            <span class="tag tag-cyan">BROWSER AUTOMATION</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">DATA FLOW</div><div style="font-size: 13px; color: #CBD5E1;">Read: Mason build status, test results, deployment logs. Write: trigger deployments, update configurations.</div></div>
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">IMPLEMENTATION</div><div style="font-size: 13px; color: #CBD5E1;">Playwright-based MCP server. For interactive sessions (Masons pairing with Dana), uses Claude in Chrome extension for real-time collaboration.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #4F46E5, #7C3AED); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: white;">C</div>
+              <span style="font-weight: 700; color: #F1F5F9; font-size: 16px;">Claude API</span>
+            </div>
+            <span class="tag tag-indigo">REST API</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">CAPABILITIES</div><div style="font-size: 13px; color: #CBD5E1;">Context agent (RAG + tool-use), proposal generation, transcript summarization, scope creep detection, weekly digest generation, module drafting.</div></div>
+            <div><div style="font-size: 11px; color: #64748B; font-weight: 600; margin-bottom: 6px;">CONFIGURATION</div><div style="font-size: 13px; color: #CBD5E1;">Model: claude-sonnet-4-5 for agent loop. Embeddings: text-embedding-3-small (1536 dim) via OpenAI for vector search. System prompt from CLAUDE.md.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Internal Operations -->
+    <div class="section" id="sec-internal">
+      <div class="tag tag-indigo" style="margin-bottom: 12px;">INTERNAL-FACING</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Internal Operations Capabilities</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">What Dana does for Tauseef, Devin, Johnny, and leadership — the scoping and delivery engine.</p>
+
+      <div style="display: grid; gap: 12px;">
+        <div class="card" style="padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;">
+          <div><div style="font-weight: 700; color: #818CF8; font-size: 14px;">Scoping Engine</div><div style="font-size: 11px; color: #64748B; margin-top: 4px;">Pre-sale to contract</div></div>
+          <div style="font-size: 13px; color: #CBD5E1; line-height: 1.7;">Pipeline kanban with confidence badges. Proposal generation from Fathom transcripts. Module similarity detection across clients. Technical SOW builder with versioning. Feasibility pack generation with risk analysis. Hours estimation from historical data.</div>
+        </div>
+        <div class="card" style="padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;">
+          <div><div style="font-weight: 700; color: #6EE7B7; font-size: 14px;">Delivery Engine</div><div style="font-size: 11px; color: #64748B; margin-top: 4px;">Active project monitoring</div></div>
+          <div style="font-size: 13px; color: #CBD5E1; line-height: 1.7;">Hours vs. scope tracking per module. Scope creep auto-detection from transcripts — drafts change orders with hours impact. Weekly digest generation posted to Slack. Module progress tracking. Budget burn rate alerts. Transcript timeline per client.</div>
+        </div>
+        <div class="card" style="padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;">
+          <div><div style="font-weight: 700; color: #FCD34D; font-size: 14px;">Executive Intelligence</div><div style="font-size: 11px; color: #64748B; margin-top: 4px;">Portfolio-level insights</div></div>
+          <div style="font-size: 13px; color: #CBD5E1; line-height: 1.7;">Pipeline funnel with revenue per stage. Risk heatmap (confidence vs. revenue). Stage velocity metrics. Delivery health overview. Churn pattern analysis. Proactive cross-client recommendations.</div>
+        </div>
+        <div class="card" style="padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;">
+          <div><div style="font-weight: 700; color: #C084FC; font-size: 14px;">Context Agent</div><div style="font-size: 11px; color: #64748B; margin-top: 4px;">Cross-client intelligence</div></div>
+          <div style="font-size: 13px; color: #CBD5E1; line-height: 1.7;">RAG-powered Q&A across 847+ transcripts, 27 clients, 42 scope versions, 156 modules. "What modules are similar between Adam Hodson and Heritage?" "What did W23 say about lead quality in Week 6?"</div>
+        </div>
+        <div class="card" style="padding: 20px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;">
+          <div><div style="font-weight: 700; color: #F87171; font-size: 14px;">Tool Translation</div><div style="font-size: 11px; color: #64748B; margin-top: 4px;">Dana as bridge</div></div>
+          <div style="font-size: 13px; color: #CBD5E1; line-height: 1.7;">Scope → SuperOps: translates modules into project tasks with hours budgets. SuperOps → Client OS: pulls hours data, calculates burn rates, flags overruns. Scope → Workbench: generates Mason config scaffolding. Workbench → Client OS: updates deployment status and build metrics.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Client Concierge -->
+    <div class="section" id="sec-client">
+      <div class="tag tag-emerald" style="margin-bottom: 12px;">CLIENT-FACING</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Client Concierge</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Dana as the client-facing AI concierge — project updates, milestone visibility, and next-step guidance.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="card" style="padding: 20px;">
+          <div style="font-weight: 700; color: #6EE7B7; margin-bottom: 8px;">Project Status Portal</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">Clients see their AI employee's progress: modules completed, current phase, hours used, upcoming milestones. Pulled from Client OS delivery data in real-time.</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-weight: 700; color: #6EE7B7; margin-bottom: 8px;">Meeting Recaps</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">After every Fathom call, Dana generates a recap with action items and posts it to the client's portal or Slack channel. No manual work required.</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-weight: 700; color: #6EE7B7; margin-bottom: 8px;">Concierge Chat</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">Clients can ask Dana questions about their project: "When will Module 3 be ready?" "What are we working on this week?" Dana answers from Client OS data.</div>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <div style="font-weight: 700; color: #6EE7B7; margin-bottom: 8px;">Proactive Updates</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;">Dana sends milestone completions, phase transitions, and project health updates to clients without being asked. Configurable cadence per client.</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 20px; margin-top: 16px; border-left: 3px solid #6EE7B7;">
+        <div style="font-size: 13px; color: #94A3B8; line-height: 1.6;"><span style="color: #6EE7B7; font-weight: 600;">Dog-food advantage:</span> When Johnny demos Supernal to prospects, he can show Dana in action — "This is the AI employee that runs our own operations. Let me show you what she did this morning." That's not a pitch, it's a live demo.</div>
+      </div>
+    </div>
+
+    <!-- SECTION: Skills & Tools -->
+    <div class="section" id="sec-skills">
+      <div class="tag tag-cyan" style="margin-bottom: 12px;">CLAUDE CODE PLUGIN</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Skills & Plugin Structure</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Dana is packaged as a Claude Code plugin called <span class="mono" style="color: #818CF8;">supernal-dana</span>. Each skill is a focused capability.</p>
+
+      <div class="card" style="padding: 24px; margin-bottom: 16px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #F1F5F9; margin-bottom: 16px;">Plugin File Structure</h3>
+        <div class="code-block" style="font-size: 12px;">
+supernal-dana/
+├── CLAUDE.md                  <span class="comment"># Dana's identity + methodology</span>
+├── skills/
+│   ├── concierge-delivery/    <span class="comment"># Client-facing: status, recaps, chat</span>
+│   ├── scope-builder/         <span class="comment"># Module drafting, SOW building, feasibility</span>
+│   ├── status-report/         <span class="comment"># Weekly digests, delivery health</span>
+│   ├── client-brief/          <span class="comment"># Per-client context summaries</span>
+│   ├── proposal-generator/    <span class="comment"># Transcript → proposal draft</span>
+│   ├── scope-creep-detector/  <span class="comment"># Monitor transcripts for out-of-scope items</span>
+│   └── executive-summary/     <span class="comment"># Portfolio-level reporting</span>
+├── mcp-servers/
+│   ├── supernal-supabase/     <span class="comment"># Client OS data access</span>
+│   ├── superops/              <span class="comment"># Browser-automated hours/tickets</span>
+│   └── workbench/             <span class="comment"># Browser-automated Mason platform</span>
+└── config/
+    ├── triggers.json          <span class="comment"># Webhook + cron trigger definitions</span>
+    └── approval-gates.json    <span class="comment"># Which actions need human approval</span>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead><tr><th>Skill</th><th>Trigger</th><th>Input</th><th>Output</th><th>Approval</th></tr></thead>
+        <tbody>
+          <tr><td class="mono" style="color: #818CF8;">scope-builder</td><td>On demand / transcript</td><td>Past scopes, transcript, methodology</td><td>Module draft with hours estimate</td><td>Required</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">proposal-generator</td><td>New Fathom transcript</td><td>Transcript + similar past proposals</td><td>Proposal draft with modules, ROI</td><td>Required</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">scope-creep-detector</td><td>Every transcript ingestion</td><td>Transcript + current scope</td><td>Change request with hours impact</td><td>Auto-flag, human decides</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">status-report</td><td>Cron: Friday 4pm</td><td>Client OS delivery data</td><td>Formatted digest → Slack</td><td>Auto-send</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">client-brief</td><td>On demand</td><td>All client data + transcripts</td><td>Context summary for calls</td><td>Auto</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">concierge-delivery</td><td>Milestone / on demand</td><td>Client OS delivery data</td><td>Client-facing status update</td><td>Configurable</td></tr>
+          <tr><td class="mono" style="color: #818CF8;">executive-summary</td><td>Cron: Monday 9am</td><td>Portfolio-wide data</td><td>Executive brief → Slack</td><td>Auto-send</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION: Tech Stack -->
+    <div class="section" id="sec-stack">
+      <div class="tag tag-cyan" style="margin-bottom: 12px;">ENGINEERING</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Full Tech Stack</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Everything built through Claude Code. One repo, one deployment pipeline.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 11px; color: #818CF8; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;">FRONTEND</div>
+          <table class="data-table" style="font-size: 12px;">
+            <tbody>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Framework</td><td>Next.js 14 (App Router)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Styling</td><td>Tailwind CSS + shadcn/ui</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Data Fetching</td><td>SWR + Supabase Realtime</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Deployment</td><td>Vercel (auto from main)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Auth</td><td>Supabase Auth (email/pw)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 11px; color: #6EE7B7; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;">BACKEND</div>
+          <table class="data-table" style="font-size: 12px;">
+            <tbody>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Database</td><td>Supabase Postgres + pgvector</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Edge Functions</td><td>Supabase (Deno runtime)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">File Storage</td><td>Supabase Storage</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Realtime</td><td>Supabase Realtime (WebSocket)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">RLS</td><td>Row-Level Security policies</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 11px; color: #FCD34D; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;">AI / AGENT</div>
+          <table class="data-table" style="font-size: 12px;">
+            <tbody>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Agent Runtime</td><td>Claude Agent SDK</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">LLM</td><td>Claude Sonnet 4.5</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Embeddings</td><td>OpenAI text-embedding-3-small</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Vector Search</td><td>pgvector (IVFFlat, cosine)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Plugin System</td><td>Claude Code plugins + skills</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="padding: 20px;">
+          <div style="font-size: 11px; color: #C084FC; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px;">INTEGRATIONS</div>
+          <table class="data-table" style="font-size: 12px;">
+            <tbody>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">MCP Protocol</td><td>3 custom servers + 3 existing</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Browser Automation</td><td>Playwright (SuperOps, Workbench)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Notifications</td><td>Slack MCP (webhooks + bot)</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Documents</td><td>Google Drive MCP</td></tr>
+              <tr><td style="color: #E2E8F0; font-weight: 500;">Email</td><td>Gmail MCP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Build Plan -->
+    <div class="section" id="sec-build">
+      <div class="tag tag-amber" style="margin-bottom: 12px;">EXECUTION</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">12-Week Build Plan</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">Dana grows alongside every feature. By Week 4, she's posting digests and detecting scope creep. By Week 6, generating proposals.</p>
+
+      <div style="display: grid; gap: 12px;">
+        <div class="card" style="padding: 20px; border-left: 4px solid #64748B;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 800; color: #64748B;">PHASE 0</span>
+                <span style="font-size: 12px; color: #475569;">Weeks 1-2</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #F1F5F9;">Data Foundation + Dana Skeleton</div>
+            </div>
+            <span class="tag tag-gray">FOUNDATION</span>
+          </div>
+          <div style="margin-top: 12px; font-size: 13px; color: #94A3B8; line-height: 1.7;">Supabase schema deployment. MCP server: supernal-supabase-mcp. Dana's CLAUDE.md identity. Fathom API ingestion (bulk + incremental). Master scoping spreadsheet import. Dana answers basic questions via Slack.</div>
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-gray">Schema</span><span class="tag tag-gray">MCP</span><span class="tag tag-gray">CLAUDE.md</span><span class="tag tag-gray">Fathom</span><span class="tag tag-gray">Import</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 20px; border-left: 4px solid #10B981;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 800; color: #10B981;">PHASE 1</span>
+                <span style="font-size: 12px; color: #475569;">Weeks 3-4</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #F1F5F9;">Delivery Engine + Dana Monitoring</div>
+            </div>
+            <span class="tag tag-emerald">DELIVERY</span>
+          </div>
+          <div style="margin-top: 12px; font-size: 13px; color: #94A3B8; line-height: 1.7;">Next.js delivery dashboard (project reports, module progress, transcript timeline). SuperOps MCP server. Dana: scope creep detection, weekly digest auto-generation, over-hours alerts.</div>
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-emerald">Dashboard</span><span class="tag tag-emerald">SuperOps MCP</span><span class="tag tag-emerald">Creep Detection</span><span class="tag tag-emerald">Digests</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 20px; border-left: 4px solid #4F46E5;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 800; color: #818CF8;">PHASE 2</span>
+                <span style="font-size: 12px; color: #475569;">Weeks 5-6</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #F1F5F9;">Pipeline + Dana Scoping Assistant</div>
+            </div>
+            <span class="tag tag-indigo">SCOPING</span>
+          </div>
+          <div style="margin-top: 12px; font-size: 13px; color: #94A3B8; line-height: 1.7;">Kanban pipeline board with confidence badges. Client detail pages (all tabs). Dana: proposal generation from transcripts, module similarity detection, stage transition recommendations.</div>
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-indigo">Pipeline</span><span class="tag tag-indigo">Client Pages</span><span class="tag tag-indigo">Proposals</span><span class="tag tag-indigo">Similarity</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 20px; border-left: 4px solid #F59E0B;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 800; color: #FCD34D;">PHASE 3</span>
+                <span style="font-size: 12px; color: #475569;">Weeks 7-9</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #F1F5F9;">SOW Builder + Dana Technical Strategist</div>
+            </div>
+            <span class="tag tag-amber">TECHNICAL</span>
+          </div>
+          <div style="margin-top: 12px; font-size: 13px; color: #94A3B8; line-height: 1.7;">Structured module editor (VHC format). Version control with diff. Workbench MCP server. Dana: draft modules with hours from historical data, generate feasibility packs, translate scope → SuperOps projects.</div>
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-amber">SOW Builder</span><span class="tag tag-amber">Workbench MCP</span><span class="tag tag-amber">Feasibility</span><span class="tag tag-amber">Translation</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 20px; border-left: 4px solid #C084FC;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 12px; font-weight: 800; color: #C084FC;">PHASE 4</span>
+                <span style="font-size: 12px; color: #475569;">Weeks 10-12</span>
+              </div>
+              <div style="font-size: 16px; font-weight: 700; color: #F1F5F9;">Executive Intelligence + Client Concierge</div>
+            </div>
+            <span class="tag tag-rose">FULL SYSTEM</span>
+          </div>
+          <div style="margin-top: 12px; font-size: 13px; color: #94A3B8; line-height: 1.7;">Executive dashboard (pipeline funnel, risk heatmap, stage velocity). Dana: exec summaries for leadership, portfolio risk analysis, proactive cross-client recommendations. Client-facing concierge portal and chat surface.</div>
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="tag tag-rose">Exec Dashboard</span><span class="tag tag-rose">Portfolio AI</span><span class="tag tag-rose">Client Portal</span><span class="tag tag-rose">Concierge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: Data Flows -->
+    <div class="section" id="sec-dataflow">
+      <div class="tag tag-cyan" style="margin-bottom: 12px;">DATA ARCHITECTURE</div>
+      <h2 style="font-size: 28px; font-weight: 800; color: #F1F5F9; margin-bottom: 8px;">Critical Data Flows</h2>
+      <p style="color: #94A3B8; margin-bottom: 32px;">How data moves through the system — from ingestion to action.</p>
+
+      <div style="display: grid; gap: 16px;">
+        <div class="card" style="padding: 24px;">
+          <h3 style="font-size: 14px; font-weight: 700; color: #C084FC; margin-bottom: 16px;">1. Transcript Ingestion Flow</h3>
+          <div class="code-block" style="font-size: 12px;">
+<span class="type">Fathom API</span> → <span class="fn">fetchAllTranscripts()</span>
+    │
+    ├── <span class="fn">mapTranscriptToClient()</span>  <span class="comment">← participant name + title matching</span>
+    ├── <span class="fn">extractActionItems()</span>    <span class="comment">← AI extraction via Claude</span>
+    ├── <span class="fn">chunkTranscript()</span>       <span class="comment">← ~500 token chunks</span>
+    ├── <span class="fn">generateEmbedding()</span>     <span class="comment">← OpenAI text-embedding-3-small</span>
+    │
+    ▼
+<span class="type">Supabase</span>: transcripts (metadata) + transcript_chunks (vectors)
+    │
+    ▼
+<span class="type">Dana</span>: detectScopeCreep() → <span class="keyword">if out-of-scope → create change_request → notify Slack</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <h3 style="font-size: 14px; font-weight: 700; color: #818CF8; margin-bottom: 16px;">2. Context Agent Query Flow</h3>
+          <div class="code-block" style="font-size: 12px;">
+<span class="type">User Question</span> (Slack / Chat / Dashboard)
+    │
+    ├── <span class="fn">generateEmbedding(question)</span>
+    ├── <span class="fn">searchSimilar(embedding, limit=10)</span>  <span class="comment">← pgvector cosine search</span>
+    ├── <span class="fn">buildContext(relevantChunks)</span>
+    │
+    ▼
+<span class="type">Claude API</span>: system_prompt(CLAUDE.md) + context + question
+    │
+    ▼
+<span class="type">Response</span> with citations (transcript date, scope version, source)
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <h3 style="font-size: 14px; font-weight: 700; color: #6EE7B7; margin-bottom: 16px;">3. Scope → SuperOps Translation Flow</h3>
+          <div class="code-block" style="font-size: 12px;">
+<span class="type">Scope Version Published</span> (Client OS)
+    │
+    ├── Dana reads scope_versions + modules
+    ├── Maps modules → SuperOps tasks
+    ├── Sets hours budgets per task
+    │
+    ▼
+<span class="type">SuperOps MCP</span>: create_project() + create_tickets() + assign()
+    │
+    ▼
+<span class="keyword">Ongoing:</span> SuperOps hours → Client OS hours_entries → burn rate calc → alerts
+          </div>
+        </div>
+
+        <div class="card" style="padding: 24px;">
+          <h3 style="font-size: 14px; font-weight: 700; color: #FCD34D; margin-bottom: 16px;">4. Weekly Digest Generation Flow</h3>
+          <div class="code-block" style="font-size: 12px;">
+<span class="keyword">Cron: Friday 4pm</span>
+    │
+    ├── Query v_delivery_health for all active deals
+    ├── Query change_requests (pending items)
+    ├── Query hours_entries (this week's activity)
+    ├── Query transcripts (meetings this week)
+    │
+    ▼
+<span class="type">Dana</span>: generateDigest() → format as Slack blocks
+    │
+    ▼
+<span class="type">Slack MCP</span>: post to #delivery-updates
+<span class="type">Supabase</span>: archive in weekly_digests table
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

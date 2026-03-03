@@ -1,0 +1,25 @@
+Work Date,Category,Agent Name,Client,Project Name,Subtask Name,Subtask,Type,Quantity Type,Quantity,Unit Price,Unit Cost,Agent Total Amount,Client Total Amount,Added By,Created Date,Notes
+2025-11-27,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Testing Phase,Testing Phase,ops,Hours,1,0,20,20,0,Manish Chintha,11/27/2025,"- Testing access to Outlook integration with Zapier, email automation, and creating an account in the Taxdome by filling various fields dynamically
+- Reporting everything back to Adam and Brit, waiting for blockers to get resolved"
+2025-11-26,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,1,0,20,20,0,Manish Chintha,11/27/2025,Started development of both 1 and 5 processes and crafted some blockers/requirements for Adam that i came up while developing
+2025-11-26,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Build & Deploy,Build & Deploy,ops,Hours,3,0,20,60,0,Manish Chintha,11/27/2025,- Started build in Zapier for Process 1.1 and 1.5 parallely.
+2025-11-25,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,2,0,20,40,0,Manish Chintha,11/25/2025,"- Tested their solution on generating and downloading reports of Time entries from TaxDome
+- Created an API key for USAepay and explored the ways to set up a webhook."
+2025-11-25,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Meeting & Sync,Meeting & Sync,ops,Hours,1.5,0,20,30,0,Manish Chintha,11/25/2025,"- Agenda review
+- Adam Hodson, CPA <> Supernal"
+2025-11-24,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,0.5,0,20,10,0,Manish Chintha,11/24/2025,- R&D for Flowchart on alternatives to TaxDome API
+2025-11-24,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Build & Deploy,Build & Deploy,ops,Hours,1,0,20,20,0,Manish Chintha,11/24/2025,- Done with Flowchart diagram for first process in Whimsical using mermaid code and manual edits
+2025-11-21,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,2,0,20,40,0,Manish Chintha,11/21/2025,"- Looked into their time sheet, WHIP report, Tax routing sheet and welcome email shared by the team
+- Explored some ways to use Zapier to trigger and make actions in the taxdome after successful integration."
+2025-11-21,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Build & Deploy,Build & Deploy,ops,Hours,1,0,20,20,0,Manish Chintha,11/21/2025,"- Started working on the process ""Client Onboarding & Offboarding"""
+2025-11-20,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,2,0,20,40,0,Manish Chintha,11/20/2025,"- Got access to TaxDome and started exploring it after the setup
+- Zapier setup and explore steps/process of integrating it to TaxDome"
+2025-11-19,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,1,0,20,20,0,Manish Chintha,11/19/2025,"- Activated Avery's email
+- Research on US epay API endpoints"
+2025-11-18,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Meeting & Sync,Meeting & Sync,ops,Hours,2,0,20,40,0,Manish Chintha,11/18/2025,"- Adam Hodson, CPA <> Supernal
+- Agenda review and editing it by doing some research alongside on Zapier endpoints."
+2025-11-12,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,1,0,20,20,0,Manish Chintha,11/12/2025,"- Explored alternatives/workarounds to TaxDome API
+- Crafted a list of questions and points to inform Brittney as no meeting this week"
+2025-11-07,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Research & Development,Research & Development,ops,Hours,2,0,20,40,0,Manish Chintha,11/7/2025,"- Reviewed Adam Hodson CPA - Project Scope & Agenda and Adam Hodson CPA: Customer Journey
+- Explored TaxDome API documentation"
+2025-11-05,Regular Usage,Manish Chintha,Adam Hodson CPA,Avery,Meeting & Sync,Meeting & Sync,ops,Hours,1,0,20,20,0,Manish Chintha,11/6/2025,"- Kickoff: Adam Hodson, CPA <> Supernal"
